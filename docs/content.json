@@ -1242,6 +1242,116 @@
   "mcq": "gue-pathology-sgl-2-mcq.pdf",
   "mcq_note": "20 questions"
 },
+  {
+    "code": "sgl-4-i",
+    "title": "Ovarian Pathology · I: Non-Neoplastic Cysts, PCOS & Epithelial Tumors",
+    "lecturer": "Dr. Zheen Othman Hama Faraj",
+    "published": true,
+    "pdf": "gue-pathology-sgl-4-i.pdf",
+    "pdf_note": "5 pages",
+    "lecture_pdf": "gue-pathology-sgl-4-lecture.pdf",
+    "mcq": "gue-pathology-sgl-4-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "sgl-4-ii",
+    "title": "Ovarian Pathology · II: Germ Cell, Sex Cord-Stromal & Metastatic Tumors",
+    "lecturer": "Dr. Zheen Othman Hama Faraj",
+    "published": true,
+    "pdf": "gue-pathology-sgl-4-ii.pdf",
+    "pdf_note": "4 pages",
+    "lecture_pdf": "gue-pathology-sgl-4-lecture.pdf",
+    "mcq": "gue-pathology-sgl-4-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+{
+    "code": "sgl-5-i",
+    "title": "Breast Tumors · I: Fibrocystic Changes & Benign Tumors",
+    "lecturer": "Dr. Payman Anwar Rashid",
+    "published": true,
+    "pdf": "gue-pathology-sgl-5-i.pdf",
+    "pdf_note": "5 pages",
+    "lecture_pdf": "gue-pathology-sgl-5-lecture.pdf",
+    "mcq": "gue-pathology-sgl-5-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "sgl-5-ii",
+    "title": "Breast Tumors · II: Breast Carcinoma — In Situ & Invasive",
+    "lecturer": "Dr. Payman Anwar Rashid",
+    "published": true,
+    "pdf": "gue-pathology-sgl-5-ii.pdf",
+    "pdf_note": "6 pages",
+    "lecture_pdf": "gue-pathology-sgl-5-lecture.pdf",
+    "mcq": "gue-pathology-sgl-5-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "sgl-6-i",
+    "title": "Non-Neoplastic Thyroid Disease · I: Congenital Anomalies & Thyroiditis",
+    "lecturer": "Ass. Prof. Dr. Tenya Tariq Abdulhameed",
+    "published": true,
+    "pdf": "gue-pathology-sgl-6-i.pdf",
+    "pdf_note": "5 pages",
+    "lecture_pdf": "gue-pathology-sgl-6-lecture.pdf",
+    "mcq": "gue-pathology-sgl-6-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "sgl-6-ii",
+    "title": "Non-Neoplastic Thyroid Disease · II: Graves Disease & Goiter",
+    "lecturer": "Ass. Prof. Dr. Tenya Tariq Abdulhameed",
+    "published": true,
+    "pdf": "gue-pathology-sgl-6-ii.pdf",
+    "pdf_note": "4 pages",
+    "lecture_pdf": "gue-pathology-sgl-6-lecture.pdf",
+    "mcq": "gue-pathology-sgl-6-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "sgl-7-i",
+    "title": "Thyroid & Parathyroid Pathology · I: Tumors of the Thyroid Gland",
+    "lecturer": "Ass. Prof. Dr. Tenya Tariq Abdulhameed",
+    "published": true,
+    "pdf": "gue-pathology-sgl-7-i.pdf",
+    "pdf_note": "5 pages",
+    "lecture_pdf": "gue-pathology-sgl-7-lecture.pdf",
+    "mcq": "gue-pathology-sgl-7-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "sgl-7-ii",
+    "title": "Thyroid & Parathyroid Pathology · II: Pathology of the Parathyroid Glands",
+    "lecturer": "Ass. Prof. Dr. Tenya Tariq Abdulhameed",
+    "published": true,
+    "pdf": "gue-pathology-sgl-7-ii.pdf",
+    "pdf_note": "4 pages",
+    "lecture_pdf": "gue-pathology-sgl-7-lecture.pdf",
+    "mcq": "gue-pathology-sgl-7-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+{
+    "code": "sgl-8-i",
+    "title": "Adrenal Pathology · I: Adrenocortical Hyperfunction & Insufficiency",
+    "lecturer": "Ass. Prof. Dr. Tenya Tariq Abdulhameed",
+    "published": true,
+    "pdf": "gue-pathology-sgl-8-i.pdf",
+    "pdf_note": "4 pages",
+    "lecture_pdf": "gue-pathology-sgl-8-lecture.pdf",
+    "mcq": "gue-pathology-sgl-8-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "sgl-8-ii",
+    "title": "Adrenal Pathology · II: Adrenal Tumors & MEN Syndromes",
+    "lecturer": "Ass. Prof. Dr. Tenya Tariq Abdulhameed",
+    "published": true,
+    "pdf": "gue-pathology-sgl-8-ii.pdf",
+    "pdf_note": "4 pages",
+    "lecture_pdf": "gue-pathology-sgl-8-lecture.pdf",
+    "mcq": "gue-pathology-sgl-8-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
 {
   "code": "LG 1 · I",
   "title": "Glomerular Disease — Nephrotic Syndrome",
@@ -1274,7 +1384,62 @@
   "lecture_pdf": "gue-pathology-lg-2-lecture.pdf",
   "mcq": "gue-pathology-lg-2-mcq.pdf",
   "mcq_note": "20 questions"
-}
+},
+  {
+    "code": "lg-3-i",
+    "title": "Uterine Pathology · I: Inflammatory & Benign Endometrial Conditions",
+    "lecturer": "Dr. Zheen Othman Hama Faraj",
+    "published": true,
+    "pdf": "gue-pathology-lg-3-i.pdf",
+    "pdf_note": "5 pages",
+    "lecture_pdf": "gue-pathology-lg-3-lecture.pdf",
+    "mcq": "gue-pathology-lg-3-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "lg-3-ii",
+    "title": "Uterine Pathology · II: Tumors of the Endometrium & Myometrium",
+    "lecturer": "Dr. Zheen Othman Hama Faraj",
+    "published": true,
+    "pdf": "gue-pathology-lg-3-ii.pdf",
+    "pdf_note": "4 pages",
+    "lecture_pdf": "gue-pathology-lg-3-lecture.pdf",
+    "mcq": "gue-pathology-lg-3-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "lg-4-i",
+    "title": "Non-Neoplastic Breast Disease · I: Developmental Anomalies & Acute/Periductal Inflammation",
+    "lecturer": "Dr. Payman Anwar Rashid",
+    "published": true,
+    "pdf": "gue-pathology-lg-4-i.pdf",
+    "pdf_note": "3 pages",
+    "lecture_pdf": "gue-pathology-lg-4-lecture.pdf",
+    "mcq": "gue-pathology-lg-4-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "lg-4-ii",
+    "title": "Non-Neoplastic Breast Disease · II: Duct Ectasia, Fat Necrosis, Mastopathies & Gynecomastia",
+    "lecturer": "Dr. Payman Anwar Rashid",
+    "published": true,
+    "pdf": "gue-pathology-lg-4-ii.pdf",
+    "pdf_note": "4 pages",
+    "lecture_pdf": "gue-pathology-lg-4-lecture.pdf",
+    "mcq": "gue-pathology-lg-4-mcq.pdf",
+    "mcq_note": "20 questions"
+  },
+  {
+    "code": "lg-5",
+    "title": "Diseases of the Placenta",
+    "lecturer": "Dr. Zheen Othman Hama Faraj",
+    "published": true,
+    "pdf": "gue-pathology-lg-5.pdf",
+    "pdf_note": "5 pages",
+    "lecture_pdf": "gue-pathology-lg-5-lecture.pdf",
+    "mcq": "gue-pathology-lg-5-mcq.pdf",
+    "mcq_note": "20 questions"
+  }
 ]
       }
     },
