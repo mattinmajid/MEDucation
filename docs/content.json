@@ -1044,6 +1044,39 @@
   "lecture_pdf": "gue-pharmacology-sgl-2-lecture.pdf",
   "mcq": "gue-pharmacology-sgl-2-mcq.pdf",
   "mcq_note": "20 questions"
+},
+{
+  "code": "sgl-3",
+  "title": "Treatment of Sexually Transmitted Diseases",
+  "lecturer": "Dr. Nermin Jamal",
+  "published": true,
+  "pdf": "gue-pharmacology-sgl-3.pdf",
+  "pdf_note": "Summary",
+  "lecture_pdf": "gue-pharmacology-sgl-3-lecture.pdf",
+  "mcq": "gue-pharmacology-sgl-3-mcq.pdf",
+  "mcq_note": "20 MCQs"
+},
+{
+  "code": "lg-1",
+  "title": "Treatment of HIV/AIDS — Antiretroviral Therapy",
+  "lecturer": "Dr. Jangi Salai",
+  "published": true,
+  "pdf": "gue-pharmacology-lg-1.pdf",
+  "pdf_note": "Summary",
+  "lecture_pdf": "gue-pharmacology-lg-1-lecture.pdf",
+  "mcq": "gue-pharmacology-lg-1-mcq.pdf",
+  "mcq_note": "20 MCQs"
+},
+{
+  "code": "lg-2",
+  "title": "Drugs Acting on the Uterus",
+  "lecturer": "Dr. Chro Yaseen Qader",
+  "published": true,
+  "pdf": "gue-pharmacology-lg-2.pdf",
+  "pdf_note": "Summary",
+  "lecture_pdf": "gue-pharmacology-lg-2-lecture.pdf",
+  "mcq": "gue-pharmacology-lg-2-mcq.pdf",
+  "mcq_note": "20 MCQs"
 }
 ],
         "pathology": [
