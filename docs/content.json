@@ -845,7 +845,19 @@
   "mcq_note": "20 questions"
 }
 ],
-        "biochemistry": [],
+        "biochemistry": [
+{
+  "code": "LG 1",
+  "title": "Hormones and Their Mechanism of Action",
+  "lecturer": "Dr. Sazgar A. Hameed",
+  "published": true,
+  "pdf": "gue-biochemistry-lg-1.pdf",
+  "pdf_note": "4 pages",
+  "lecture_pdf": "gue-biochemistry-lg-1-lecture.pdf",
+  "mcq": "gue-biochemistry-lg-1-mcq.pdf",
+  "mcq_note": "20 questions"
+}
+],
         "histology": [
 {
   "code": "gue-histology-lg-1",
