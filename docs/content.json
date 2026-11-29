@@ -843,6 +843,50 @@
   "lecture_pdf": "gue-physiology-lg-3-lecture.pdf",
   "mcq": "gue-physiology-lg-3-mcq.pdf",
   "mcq_note": "20 questions"
+},
+{
+  "code": "LG4",
+  "title": "Pituitary Function, Control of Pituitary Hormones & Hypothalamic Hormones",
+  "lecturer": "Dr. Niyan Jassim Mohammad",
+  "published": true,
+  "pdf": "gue-physiology-lg-4.pdf",
+  "pdf_note": "",
+  "lecture_pdf": "gue-physiology-lg-4-lecture.pdf",
+  "mcq": "gue-physiology-lg-4-mcq.pdf",
+  "mcq_note": ""
+},
+{
+  "code": "SGL4",
+  "title": "Functional Overview of the Endocrine System, Hormones & Receptors",
+  "lecturer": "Dr. Sara M. Khidhir",
+  "published": true,
+  "pdf": "gue-physiology-sgl-4.pdf",
+  "pdf_note": "",
+  "lecture_pdf": "gue-physiology-sgl-4-lecture.pdf",
+  "mcq": "gue-physiology-sgl-4-mcq.pdf",
+  "mcq_note": ""
+},
+{
+  "code": "SGL5",
+  "title": "Physiology of the Thyroid Gland",
+  "lecturer": "",
+  "published": true,
+  "pdf": "gue-physiology-sgl-5.pdf",
+  "pdf_note": "",
+  "lecture_pdf": "gue-physiology-sgl-5-lecture.pdf",
+  "mcq": "gue-physiology-sgl-5-mcq.pdf",
+  "mcq_note": ""
+},
+{
+  "code": "SGL6",
+  "title": "Physiology of the Pancreas (Insulin & Glucagon)",
+  "lecturer": "",
+  "published": true,
+  "pdf": "gue-physiology-sgl-6.pdf",
+  "pdf_note": "",
+  "lecture_pdf": "gue-physiology-sgl-6-lecture.pdf",
+  "mcq": "gue-physiology-sgl-6-mcq.pdf",
+  "mcq_note": ""
 }
 ],
         "biochemistry": [
@@ -919,7 +963,12 @@
   "lecture_pdf": "gue-genetics-lg-1-lecture.pdf",
   "mcq": "gue-genetics-lg-1-mcq.pdf",
   "mcq_note": "20 questions"
-}
+},
+{ "code": "LG 2", "title": "Genetic Syndromes of the Reproductive & Genitourinary Systems", "lecturer": "Payam Abdulrahman", "published": true, "pdf": "gue-genetics-lg-2.pdf", "pdf_note": "3 pages", "lecture_pdf": "gue-genetics-lg-2-lecture.pdf", "mcq": "gue-genetics-lg-2-mcq.pdf", "mcq_note": "20 questions" },
+{ "code": "LG 3", "title": "Genetics in Pregnancy and Screening Tests", "lecturer": "Payam Abdulrahman", "published": true, "pdf": "gue-genetics-lg-3.pdf", "pdf_note": "4 pages", "lecture_pdf": "gue-genetics-lg-3-lecture.pdf", "mcq": "gue-genetics-lg-3-mcq.pdf", "mcq_note": "20 questions" },
+{ "code": "LG 4", "title": "Genetic Diagnostic Methods & Lab Result Interpretation", "lecturer": "Payam Abdulrahman", "published": true, "pdf": "gue-genetics-lg-4.pdf", "pdf_note": "4 pages", "lecture_pdf": "gue-genetics-lg-4-lecture.pdf", "mcq": "gue-genetics-lg-4-mcq.pdf", "mcq_note": "20 questions" },
+{ "code": "LG 5", "title": "Thyroid Disorders", "lecturer": "Payam Abdulrahman", "published": true, "pdf": "gue-genetics-lg-5.pdf", "pdf_note": "4 pages", "lecture_pdf": "gue-genetics-lg-5-lecture.pdf", "mcq": "gue-genetics-lg-5-mcq.pdf", "mcq_note": "20 questions" },
+{ "code": "LG 6", "title": "Pancreatic Disorders and Diabetes Mellitus", "lecturer": "Payam Abdulrahman", "published": true, "pdf": "gue-genetics-lg-6.pdf", "pdf_note": "4 pages", "lecture_pdf": "gue-genetics-lg-6-lecture.pdf", "mcq": "gue-genetics-lg-6-mcq.pdf", "mcq_note": "20 questions" }
 ],
         "microbiology": [
 {
