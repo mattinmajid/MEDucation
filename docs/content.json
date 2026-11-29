@@ -884,6 +884,28 @@
   "mcq_note": "20 questions"
 },
 {
+  "code": "LG 3",
+  "title": "Genitourinary Microbiota",
+  "lecturer": "TBD — not named on the slides",
+  "published": true,
+  "pdf": "gue-microbiology-lg-3.pdf",
+  "pdf_note": "4 pages",
+  "lecture_pdf": "gue-microbiology-lg-3-lecture.pdf",
+  "mcq": "gue-microbiology-lg-3-mcq.pdf",
+  "mcq_note": "20 questions"
+},
+{
+  "code": "LG 4",
+  "title": "Trichomoniasis (Trichomonas vaginalis)",
+  "lecturer": "Asmaa Khalis",
+  "published": true,
+  "pdf": "gue-microbiology-lg-4.pdf",
+  "pdf_note": "5 pages",
+  "lecture_pdf": "gue-microbiology-lg-4-lecture.pdf",
+  "mcq": "gue-microbiology-lg-4-mcq.pdf",
+  "mcq_note": "20 questions"
+},
+{
   "code": "SGL 1",
   "title": "E. coli, Klebsiella, Proteus and Enterobacter spp.",
   "lecturer": "Dr Samira Fattah",
@@ -914,6 +936,28 @@
   "pdf_note": "5 pages",
   "lecture_pdf": "gue-microbiology-sgl-3-lecture.pdf",
   "mcq": "gue-microbiology-sgl-3-mcq.pdf",
+  "mcq_note": "20 questions"
+},
+{
+  "code": "SGL 4",
+  "title": "Sexually Transmitted Diseases (STD)",
+  "lecturer": "TBD — not named on the slides",
+  "published": true,
+  "pdf": "gue-microbiology-sgl-4.pdf",
+  "pdf_note": "4 pages",
+  "lecture_pdf": "gue-microbiology-sgl-4-lecture.pdf",
+  "mcq": "gue-microbiology-sgl-4-mcq.pdf",
+  "mcq_note": "20 questions"
+},
+{
+  "code": "SGL 5",
+  "title": "Immunological Aspects of Infertility",
+  "lecturer": "Dr. Feyan M. Abdullah",
+  "published": true,
+  "pdf": "gue-microbiology-sgl-5.pdf",
+  "pdf_note": "6 pages",
+  "lecture_pdf": "gue-microbiology-sgl-5-lecture.pdf",
+  "mcq": "gue-microbiology-sgl-5-mcq.pdf",
   "mcq_note": "20 questions"
 }
 ],
