@@ -846,7 +846,44 @@
 }
 ],
         "biochemistry": [],
-        "histology": [],
+        "histology": [
+{
+  "code": "gue-histology-lg-1",
+  "title": "Histology of Mammary Glands",
+  "lecturer": "Dr Hero K. Mustafa",
+  "published": true,
+  "pdf": "gue-histology-lg-1.pdf",
+  "pdf_note": "4-page summary",
+  "lecture_pdf": "gue-histology-lg-1-lecture.pdf",
+  "lecture_note": "Original lecture slides",
+  "mcq": "gue-histology-lg-1-mcq.pdf",
+  "mcq_note": "20 questions · 4 Easy / 10 Medium / 6 Hard"
+},
+{
+  "code": "gue-histology-sgl-2",
+  "title": "Histology of the Male Reproductive System",
+  "lecturer": "Dr Hero K. Mustafa",
+  "published": true,
+  "pdf": "gue-histology-sgl-2.pdf",
+  "pdf_note": "6-page summary",
+  "lecture_pdf": "gue-histology-sgl-2-lecture.pdf",
+  "lecture_note": "Original lecture slides",
+  "mcq": "gue-histology-sgl-2-mcq.pdf",
+  "mcq_note": "20 questions · 4 Easy / 10 Medium / 6 Hard"
+},
+{
+  "code": "gue-histology-sgl-3",
+  "title": "Histology of the Female Reproductive System",
+  "lecturer": "Dr Hero K. Mustafa",
+  "published": true,
+  "pdf": "gue-histology-sgl-3.pdf",
+  "pdf_note": "6-page summary",
+  "lecture_pdf": "gue-histology-sgl-3-lecture.pdf",
+  "lecture_note": "Original lecture slides",
+  "mcq": "gue-histology-sgl-3-mcq.pdf",
+  "mcq_note": "20 questions · 4 Easy / 10 Medium / 6 Hard"
+}
+],
         "genetics": [
 {
   "code": "LG 1",
