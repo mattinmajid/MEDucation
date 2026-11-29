@@ -860,6 +860,18 @@
   "mcq_note": "20 questions · 4 Easy / 10 Medium / 6 Hard"
 },
 {
+  "code": "gue-histology-sgl-1",
+  "title": "Histology of the Urinary System",
+  "lecturer": "Dr Hero K. Mustafa",
+  "published": true,
+  "pdf": "gue-histology-sgl-1.pdf",
+  "pdf_note": "6-page summary",
+  "lecture_pdf": "gue-histology-sgl-1-lecture.pdf",
+  "lecture_note": "Original lecture slides",
+  "mcq": "gue-histology-sgl-1-mcq.pdf",
+  "mcq_note": "20 questions · 4 Easy / 10 Medium / 6 Hard"
+},
+{
   "code": "gue-histology-sgl-2",
   "title": "Histology of the Male Reproductive System",
   "lecturer": "Dr Hero K. Mustafa",
