@@ -774,8 +774,83 @@
       "short": "GUE",
       "subjects": {
         "anatomy": [
-  { "code": "LG 1", "title": "Pelvis & Perineum", "lecturer": "Dr. Nali Abdulkader Maaruf", "published": true, "pdf": "gue-anatomy-lg-1.pdf", "pdf_note": "4 pages", "lecture_pdf": "gue-anatomy-lg-1-lecture.pdf", "mcq": "gue-anatomy-lg-1-mcq.pdf", "mcq_note": "20 questions" },
-  { "code": "SGL 1", "title": "Urinary Tract & Posterior Abdominal Wall", "lecturer": "Dr. Faris Muhammed", "published": true, "pdf": "gue-anatomy-sgl-1.pdf", "pdf_note": "5 pages", "lecture_pdf": "gue-anatomy-sgl-1-lecture.pdf", "mcq": "gue-anatomy-sgl-1-mcq.pdf", "mcq_note": "20 questions" }
+   {
+            "code": "LG 1",
+            "title": "Pelvis & Perineum",
+            "lecturer": "Dr. Nali Abdulkader Maaruf",
+            "published": true,
+            "pdf": "gue-anatomy-lg-1.pdf",
+            "pdf_note": "4 pages",
+            "lecture_pdf": "gue-anatomy-lg-1-lecture.pdf",
+            "mcq": "gue-anatomy-lg-1-mcq.pdf",
+            "mcq_note": "20 questions"
+          },
+          {
+            "code": "LG 2",
+            "title": "Bony Pelvis & Fetal Skull in Labour",
+            "lecturer": "Dept. of Obstetrics & Gynaecology",
+            "published": true,
+            "pdf": "gue-anatomy-lg-2.pdf",
+            "pdf_note": "4 pages",
+            "lecture_pdf": "gue-anatomy-lg-2-lecture.pdf",
+            "mcq": "gue-anatomy-lg-2-mcq.pdf",
+            "mcq_note": "20 questions"
+          },
+          {
+            "code": "LG 3",
+            "title": "Episiotomy, Its Anaesthesia & Urinary Continence",
+            "lecturer": "Assist. Prof. Ghada Alsakkal",
+            "published": true,
+            "pdf": "gue-anatomy-lg-3.pdf",
+            "pdf_note": "4 pages",
+            "lecture_pdf": "gue-anatomy-lg-3-lecture.pdf",
+            "mcq": "gue-anatomy-lg-3-mcq.pdf",
+            "mcq_note": "20 questions"
+          },
+          {
+            "code": "LG 4",
+            "title": "Thyroid & Parathyroid Glands",
+            "lecturer": "Dr. Nali Abdulkader Maaruf",
+            "published": true,
+            "pdf": "gue-anatomy-lg-4.pdf",
+            "pdf_note": "4 pages",
+            "lecture_pdf": "gue-anatomy-lg-4-lecture.pdf",
+            "mcq": "gue-anatomy-lg-4-mcq.pdf",
+            "mcq_note": "20 questions"
+          },
+          {
+            "code": "SGL 1",
+            "title": "Urinary Tract & Posterior Abdominal Wall",
+            "lecturer": "Dr. Faris Muhammed",
+            "published": true,
+            "pdf": "gue-anatomy-sgl-1.pdf",
+            "pdf_note": "5 pages",
+            "lecture_pdf": "gue-anatomy-sgl-1-lecture.pdf",
+            "mcq": "gue-anatomy-sgl-1-mcq.pdf",
+            "mcq_note": "20 questions"
+          },
+          {
+            "code": "SGL 2",
+            "title": "Male Reproductive System",
+            "lecturer": "Dr. Nali Abdulkader Maaruf",
+            "published": true,
+            "pdf": "gue-anatomy-sgl-2.pdf",
+            "pdf_note": "4 pages",
+            "lecture_pdf": "gue-anatomy-sgl-2-lecture.pdf",
+            "mcq": "gue-anatomy-sgl-2-mcq.pdf",
+            "mcq_note": "20 questions"
+          },
+          {
+            "code": "SGL 3",
+            "title": "Female Reproductive System",
+            "lecturer": "Dr. Nali Abdulkader Maaruf",
+            "published": true,
+            "pdf": "gue-anatomy-sgl-3.pdf",
+            "pdf_note": "4 pages",
+            "lecture_pdf": "gue-anatomy-sgl-3-lecture.pdf",
+            "mcq": "gue-anatomy-sgl-3-mcq.pdf",
+            "mcq_note": "20 questions"
+          }
 ],
         "physiology": [
 {
