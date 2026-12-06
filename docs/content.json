@@ -962,6 +962,17 @@
   "lecture_pdf": "gue-physiology-sgl-6-lecture.pdf",
   "mcq": "gue-physiology-sgl-6-mcq.pdf",
   "mcq_note": ""
+},
+{
+  "code": "SGL7",
+  "title": "Calcium Homeostasis (Role of Vitamin D and Parathyroid Glands)",
+  "lecturer": "Dr. Nidhal Gorgess Hanna",
+  "published": true,
+  "pdf": "gue-physiology-sgl-7.pdf",
+  "pdf_note": "",
+  "lecture_pdf": "gue-physiology-sgl-7-lecture.pdf",
+  "mcq": "gue-physiology-sgl-7-mcq.pdf",
+  "mcq_note": ""
 }
 ],
         "biochemistry": [
@@ -1181,6 +1192,39 @@
   "mcq_note": "20 MCQs"
 },
 {
+  "code": "sgl-4",
+  "title": "Pharmacology of Urinary Tract Infections",
+  "lecturer": "Dr. Jangi Salai",
+  "published": true,
+  "pdf": "gue-pharmacology-sgl-4.pdf",
+  "pdf_note": "Summary",
+  "lecture_pdf": "gue-pharmacology-sgl-4-lecture.pdf",
+  "mcq": "gue-pharmacology-sgl-4-mcq.pdf",
+  "mcq_note": "20 MCQs"
+},
+{
+  "code": "sgl-6",
+  "title": "Drugs Used to Treat Diabetes Mellitus",
+  "lecturer": "Dr. Begard O. Berzinji",
+  "published": true,
+  "pdf": "gue-pharmacology-sgl-6.pdf",
+  "pdf_note": "Summary",
+  "lecture_pdf": "gue-pharmacology-sgl-6-lecture.pdf",
+  "mcq": "gue-pharmacology-sgl-6-mcq.pdf",
+  "mcq_note": "20 MCQs"
+},
+{
+  "code": "sgl-7",
+  "title": "Corticosteroids",
+  "lecturer": "Dr. Susan Abdulkadir Farhadi",
+  "published": true,
+  "pdf": "gue-pharmacology-sgl-7.pdf",
+  "pdf_note": "Summary",
+  "lecture_pdf": "gue-pharmacology-sgl-7-lecture.pdf",
+  "mcq": "gue-pharmacology-sgl-7-mcq.pdf",
+  "mcq_note": "20 MCQs"
+},
+{
   "code": "lg-1",
   "title": "Treatment of HIV/AIDS — Antiretroviral Therapy",
   "lecturer": "Dr. Jangi Salai",
@@ -1200,6 +1244,17 @@
   "pdf_note": "Summary",
   "lecture_pdf": "gue-pharmacology-lg-2-lecture.pdf",
   "mcq": "gue-pharmacology-lg-2-mcq.pdf",
+  "mcq_note": "20 MCQs"
+},
+{
+  "code": "lg-4",
+  "title": "Treatment of Thyroid Disorders",
+  "lecturer": "Dr. Nermin Jamal Abdulqadr",
+  "published": true,
+  "pdf": "gue-pharmacology-lg-4.pdf",
+  "pdf_note": "Summary",
+  "lecture_pdf": "gue-pharmacology-lg-4-lecture.pdf",
+  "mcq": "gue-pharmacology-lg-4-mcq.pdf",
   "mcq_note": "20 MCQs"
 }
 ],
