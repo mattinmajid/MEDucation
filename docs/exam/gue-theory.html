@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GUE Theory Mock</title>
+<meta name="claude:search" content="A timed one-hour medical mock exam for the genitourinary and endocrine (GUE) module, with two papers of 15 single best answer questions and 8 short answer questions. Students answer against a countdown, then see an automatically marked Part 1 and mark their own short answers against model answers. It shows a weighted score, a per-subject breakdown and explanations for every question.">
+<meta name="description" content="GUE module theory mock — 15 single best answer + 8 short answer questions in 60 minutes. MEDucation by Mattin Majid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow exam-paper column; sticky timer strip; one question per screen, then a marking sheet. */
+:root{
+  --ink:#17140F; --ink-2:#5F584E; --ink-3:#8A8378;
+  --line:#E5DFD4; --paper:#FDFCF9; --card:#FFFFFF; --rule:#D9D2C5;
+  --brand:#1B6E48; --brand-tint:#E7F1EB; --on-brand:#FFFFFF;
+  --warn:#9A5B00; --warn-tint:#FBEFD9;
+  --bad:#B3322B; --bad-tint:#FBEAE8;
+  --good:#1B7A4B; --good-tint:#E4F2EA;
+  --shadow:rgba(23,20,15,.07); --barbg:rgba(253,252,249,.95);
+  --micro:#1F5FA8; --micro-t:#E5EEF9;
+  --path:#B3322B; --path-t:#FBEAE8;
+  --anat:#0F6E72; --anat-t:#E0F0F0;
+  --histo:#6B3FA0; --histo-t:#EFE8F7;
+  --physio:#1B7A4B; --physio-t:#E4F2EA;
+  --pharm:#C2610A; --pharm-t:#FCEDDD;
+  --bio:#A32552; --bio-t:#FAE7EE;
+  --gen:#3C4A5A; --gen-t:#E9ECEF;
+  --cm:#8A6A0B; --cm-t:#F6EFD8;
+  --radio:#3D4FA1; --radio-t:#E8EBF8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#EDE7DB; --ink-2:#A69E90; --ink-3:#7C7568;
+    --line:#302B23; --paper:#15130F; --card:#1D1A15; --rule:#3A342B;
+    --brand:#4FBE85; --brand-tint:#152A20; --on-brand:#0E2016;
+    --warn:#E0A040; --warn-tint:#2C2215;
+    --bad:#E4736A; --bad-tint:#2E1D1B;
+    --good:#4FBE85; --good-tint:#152A20;
+    --shadow:rgba(0,0,0,.4); --barbg:rgba(21,19,15,.95);
+    --micro:#6FA9EC; --micro-t:#16222F;
+    --path:#E4736A; --path-t:#2E1D1B;
+    --anat:#4FB2B6; --anat-t:#12272A;
+    --histo:#B08EDD; --histo-t:#221A2D;
+    --physio:#4FBE85; --physio-t:#152A20;
+    --pharm:#E89A4E; --pharm-t:#2C2015;
+    --bio:#E2739C; --bio-t:#2B1721;
+    --gen:#9DACBD; --gen-t:#1C2128;
+    --cm:#D9B54A; --cm-t:#2A2412;
+    --radio:#9AA8F0; --radio-t:#1B1F33;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#EDE7DB; --ink-2:#A69E90; --ink-3:#7C7568;
+  --line:#302B23; --paper:#15130F; --card:#1D1A15; --rule:#3A342B;
+  --brand:#4FBE85; --brand-tint:#152A20; --on-brand:#0E2016;
+  --warn:#E0A040; --warn-tint:#2C2215;
+  --bad:#E4736A; --bad-tint:#2E1D1B;
+  --good:#4FBE85; --good-tint:#152A20;
+  --shadow:rgba(0,0,0,.4); --barbg:rgba(21,19,15,.95);
+  --micro:#6FA9EC; --micro-t:#16222F;
+  --path:#E4736A; --path-t:#2E1D1B;
+  --anat:#4FB2B6; --anat-t:#12272A;
+  --histo:#B08EDD; --histo-t:#221A2D;
+  --physio:#4FBE85; --physio-t:#152A20;
+  --pharm:#E89A4E; --pharm-t:#2C2015;
+  --bio:#E2739C; --bio-t:#2B1721;
+  --gen:#9DACBD; --gen-t:#1C2128;
+  --cm:#D9B54A; --cm-t:#2A2412;
+  --radio:#9AA8F0; --radio-t:#1B1F33;
+  color-scheme:dark;
+}
+.s-micro{--s:var(--micro);--st:var(--micro-t)}
+.s-path{--s:var(--path);--st:var(--path-t)}
+.s-anat{--s:var(--anat);--st:var(--anat-t)}
+.s-histo{--s:var(--histo);--st:var(--histo-t)}
+.s-physio{--s:var(--physio);--st:var(--physio-t)}
+.s-pharm{--s:var(--pharm);--st:var(--pharm-t)}
+.s-bio{--s:var(--bio);--st:var(--bio-t)}
+.s-gen{--s:var(--gen);--st:var(--gen-t)}
+.s-cm{--s:var(--cm);--st:var(--cm-t)}
+.s-radio{--s:var(--radio);--st:var(--radio-t)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:10;background:var(--card)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:640px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* masthead */
+.masthead{border-bottom:1px solid var(--line);background:var(--card)}
+.masthead__inner{display:flex;align-items:center;gap:10px;height:56px}
+.brandlink{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:26px;height:26px;flex:none;color:var(--brand)}
+.mark svg{display:block;width:100%;height:100%}
+.wordmark{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.wordmark em{font-style:normal;color:var(--brand)}
+.masthead__right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.backlink{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);text-decoration:none}
+.backlink:hover{color:var(--brand)}
+.themebtn{background:none;border:0;padding:6px;cursor:pointer;color:var(--ink-2);
+  display:flex;align-items:center;border-radius:6px;line-height:0}
+.themebtn:hover{color:var(--brand);background:var(--brand-tint)}
+.themebtn svg{width:18px;height:18px}
+
+/* type */
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--brand);margin:0 0 10px}
+h1{font-family:var(--serif);font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.015em;
+  margin:0 0 8px;text-wrap:balance}
+h2{font-family:var(--serif);font-size:21px;line-height:1.25;font-weight:600;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--ink-2);font-size:15.5px;max-width:58ch}
+.seclabel{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;font-family:var(--mono);
+  font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:400}
+.seclabel::after{content:"";flex:1;height:1px;background:var(--line)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-2)}
+
+.pagehead{padding-block:32px 22px}
+.stack{display:flex;flex-direction:column;gap:28px;padding-bottom:56px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);
+  color:var(--on-brand);border:1px solid var(--brand);border-radius:8px;padding:11px 20px;
+  font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;min-height:44px}
+.btn:hover{filter:brightness(1.07)}
+.btn--quiet{background:transparent;color:var(--brand)}
+.btn--plain{background:transparent;color:var(--ink-2);border-color:var(--line)}
+.btn--danger{background:var(--bad);border-color:var(--bad);color:var(--on-brand)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* intro */
+.paperspec{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--card);overflow:hidden}
+.paperspec div{padding:14px 14px 12px;border-right:1px solid var(--line)}
+.paperspec div:last-child{border-right:0}
+.paperspec b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.paperspec span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:62ch}
+.rules li::marker{color:var(--ink-3)}
+.blueprint{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow-x:auto}
+.blueprint table{width:100%;border-collapse:collapse;font-size:14.5px}
+.blueprint th,.blueprint td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.blueprint tr:last-child td{border-bottom:0}
+.blueprint th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:400}
+.blueprint td.num,.blueprint th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s);margin-right:9px}
+.note{border-left:3px solid var(--brand);padding:2px 0 2px 14px;color:var(--ink-2);font-size:14.5px;
+  margin:0;max-width:62ch}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.input{font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--rule);border-radius:8px;
+  background:var(--card);color:var(--ink);width:100%;max-width:360px}
+.input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-tint)}
+
+/* sticky exam bar */
+.exambar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--barbg);
+  backdrop-filter:saturate(1.2) blur(6px);-webkit-backdrop-filter:saturate(1.2) blur(6px);
+  border-bottom:1px solid var(--line)}
+.exambar__top{display:flex;align-items:center;gap:12px;padding-block:10px 8px}
+.timer{font-family:var(--mono);font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;line-height:1}
+.timer small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-left:8px;font-weight:400}
+.timer.is-low{color:var(--warn)}
+.timer.is-crit{color:var(--bad)}
+.answered{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.nav{display:flex;flex-wrap:wrap;gap:5px;padding-bottom:10px}
+.nav button{flex:none;width:30px;height:30px;border-radius:6px;border:1px solid var(--rule);
+  background:var(--card);font-family:var(--mono);font-size:12px;cursor:pointer;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;padding:0}
+.nav button.is-done{background:var(--brand-tint);border-color:var(--brand);color:var(--brand)}
+.nav button.is-cur{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.nav button.is-review{width:auto;padding:0 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+
+/* question sheet */
+.qsheet{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 1px 0 var(--shadow);overflow:hidden}
+.qsheet__head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;
+  border-bottom:1px solid var(--line)}
+.qno{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--s);background:var(--st);
+  padding:3px 8px;border-radius:4px}
+.pts{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;border:1px solid var(--rule);border-radius:4px;padding:2px 7px}
+.qsheet__body{padding:20px 18px 18px;display:flex;flex-direction:column;gap:18px}
+.qtext{font-family:var(--serif);font-size:19.5px;line-height:1.45;margin:0;font-weight:500;text-wrap:pretty}
+.answerline{display:flex;flex-direction:column;gap:6px}
+.answerline label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.answerline textarea{font:inherit;font-size:17px;line-height:32px;color:var(--ink);width:100%;
+  min-height:98px;resize:vertical;border:0;border-radius:0;padding:0 2px;
+  background:transparent repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);
+  background-attachment:local}
+.answerline textarea:focus{outline:none;background:transparent repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--brand) 31px,var(--brand) 32px);background-attachment:local}
+.counter{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.counter .is-long{color:var(--warn)}
+.qfoot{display:flex;justify-content:space-between;gap:10px;align-items:center}
+
+/* review list */
+.rlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card)}
+.rlist li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;
+  padding:12px 14px;border-bottom:1px solid var(--line)}
+.rlist li:last-child{border-bottom:0}
+.rlist .n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);padding-top:2px;font-variant-numeric:tabular-nums}
+.rlist .q{font-size:14px;color:var(--ink-2);margin:0 0 3px}
+.rlist .a{margin:0;font-size:15px;overflow-wrap:anywhere}
+.rlist .a.is-empty{color:var(--bad);font-family:var(--mono);font-size:12.5px}
+.linkbtn{background:none;border:0;color:var(--brand);font-family:var(--mono);font-size:12px;cursor:pointer;padding:4px 0}
+.warnbox{background:var(--warn-tint);border:1px solid var(--warn);border-radius:var(--radius);
+  padding:12px 14px;color:var(--ink);font-size:14.5px}
+.warnbox b{color:var(--warn)}
+
+/* results */
+.scorecard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.scorecard__main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:20px 18px}
+.dial{width:108px;height:108px;position:relative}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial .pct b{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.dial .pct span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+.verdict h2{margin-bottom:4px}
+.verdict p{margin:0;color:var(--ink-2);font-size:14.5px}
+.scorecard__stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.scorecard__stats div{padding:11px 14px;border-right:1px solid var(--line)}
+.scorecard__stats div:last-child{border-right:0}
+.scorecard__stats b{display:block;font-family:var(--mono);font-size:16px;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+.scorecard__stats span{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.subjrows{display:flex;flex-direction:column;gap:10px}
+.subjrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.subjrow .bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.subjrow .bar i{display:block;height:100%;background:var(--s);border-radius:5px;transition:width .3s ease}
+.subjrow .v{font-family:var(--mono);font-size:12px;text-align:right;white-space:nowrap;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+.marklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.mitem{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.mitem__body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.mitem .qtext{font-size:16.5px}
+.ansgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ansbox{border-radius:8px;padding:10px 12px;min-width:0}
+.ansbox span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.ansbox p{margin:0;font-size:15px;overflow-wrap:anywhere}
+.ansbox--you{border:1px solid var(--rule)}
+.ansbox--key{background:var(--good-tint)}
+.ansbox--key p{font-weight:600}
+.ansbox p.is-empty{color:var(--ink-3);font-style:italic}
+.why{margin:0;font-size:14px;color:var(--ink-2)}
+.why .ref{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.markrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-top:12px;border-top:1px dashed var(--line)}
+.auto{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.auto.is-hit{color:var(--good)}
+.auto.is-miss{color:var(--bad)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:8px 14px;font-family:var(--mono);font-size:13px;
+  cursor:pointer;color:var(--ink-2);min-width:52px;min-height:38px;font-variant-numeric:tabular-nums}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"].v1{background:var(--good);color:var(--on-brand)}
+.seg button[aria-pressed="true"].vh{background:var(--warn);color:var(--on-brand)}
+.seg button[aria-pressed="true"].v0{background:var(--bad);color:var(--on-brand)}
+.mitem__head .earned{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+.nextnote{margin:12px 0 0;font-size:14px;color:var(--ink-2);max-width:60ch}
+#retakebox{display:contents}
+#retakebox .confirm{flex-basis:100%}
+.confirm{border:1px solid var(--bad);background:var(--bad-tint);border-radius:var(--radius);padding:14px;
+  display:flex;flex-direction:column;gap:10px}
+.confirm p{margin:0;font-size:14.5px}
+.foot{border-top:1px solid var(--line);padding-block:20px 28px;font-family:var(--mono);font-size:11.5px;
+  color:var(--ink-3);display:flex;flex-direction:column;gap:3px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20;width:100%;height:100%}
+
+@media (max-width:480px){
+  h1{font-size:26px}
+  .qtext{font-size:18px}
+  .ansgrid{grid-template-columns:1fr}
+  .subjrow{grid-template-columns:112px minmax(0,1fr) auto;gap:8px;line-height:1.3}
+  .scorecard__stats b{font-size:14px}
+  .scorecard__stats div{padding:10px}
+  .scorecard__main{grid-template-columns:1fr;justify-items:start}
+  .paperspec b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- GUE additions: SBA options, two-part navigation, part scores ---- */
+.opts{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;width:100%;
+  padding:11px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card);
+  text-align:left;font:inherit;font-size:15.5px;line-height:1.45;color:var(--ink)}
+button.opt{cursor:pointer;min-height:44px}
+button.opt:hover{border-color:var(--brand)}
+.opt .lt{width:26px;height:26px;border-radius:50%;border:1px solid var(--rule);display:flex;
+  align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-top:-1px}
+.opt span:last-child{min-width:0;overflow-wrap:anywhere}
+.opt[aria-checked="true"]{border-color:var(--brand);background:var(--brand-tint)}
+.opt[aria-checked="true"] .lt{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.opt.is-key{border-color:var(--good);background:var(--good-tint)}
+.opt.is-key .lt{background:var(--good);border-color:var(--good);color:var(--on-brand)}
+.opt.is-wrong{border-color:var(--bad);background:var(--bad-tint)}
+.opt.is-wrong .lt{background:var(--bad);border-color:var(--bad);color:var(--on-brand)}
+.opt .tag2{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;margin-top:3px}
+.opt.is-key .tag2{color:var(--good)}
+.opt.is-wrong .tag2{color:var(--bad)}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:0}
+.navrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.navlab{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+  width:30px;flex:none}
+.nav{flex-direction:column;align-items:stretch;gap:6px}
+.nav button.is-saq{width:34px}
+.partbar{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.partbar div{padding:12px 14px;border-right:1px solid var(--line);min-width:0}
+.partbar div:last-child{border-right:0}
+.partbar b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.partbar span{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.partbar small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px;font-variant-numeric:tabular-nums}
+.paperspec.four{grid-template-columns:repeat(4,1fr)}
+.spec2 td.part{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.why .ref{white-space:normal;display:block;margin-top:4px}
+.marktag{font-family:var(--mono);font-size:11.5px}
+.marktag.is-hit{color:var(--good)}
+.marktag.is-miss{color:var(--bad)}
+.marktag.is-blank{color:var(--ink-3)}
+@media (max-width:480px){
+  .paperspec.four{grid-template-columns:repeat(2,1fr)}
+  .paperspec.four div:nth-child(2){border-right:0}
+  .paperspec.four div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .partbar b{font-size:19px}
+  .opt{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brandlink" id="brandlink" href="#top" aria-label="MEDucation">
+      <span class="mark"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="50" cy="50" r="40"/><path d="M35 28 v14 a15 15 0 0 0 30 0 V28"/><path d="M50 57 v9"/><circle cx="50" cy="72" r="6"/></svg></span>
+      <span class="wordmark">MED<em>ucation</em></span>
+    </a>
+    <span class="masthead__right">
+      <a class="backlink" id="backlink" href="../#/b/gue" hidden>← GUE</a>
+      <button class="themebtn" id="themebtn" type="button" aria-label="Switch between light and dark"></button>
+    </span>
+  </div>
+</header>
+<div id="bar"></div>
+<main id="app" class="wrap"></main>
+<canvas id="fx" hidden></canvas>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- subjects ---------- */
+const SUBJ = {
+  path:   {name:"Pathology",    cls:"s-path"},
+  physio: {name:"Physiology",   cls:"s-physio"},
+  micro:  {name:"Microbiology", cls:"s-micro"},
+  pharm:  {name:"Pharmacology", cls:"s-pharm"},
+  anat:   {name:"Anatomy",      cls:"s-anat"},
+  histo:  {name:"Histology",    cls:"s-histo"},
+  gen:    {name:"Genetics",     cls:"s-gen"},
+  bio:    {name:"Biochemistry", cls:"s-bio"}
+};
+
+/* ---------- the papers (built from this year's GUE lectures) ---------- */
+const PAPERS = {
+ "A": {
+  "label": "Paper A",
+  "sba": [
+   {
+    "s": "path",
+    "ref": "Pathology LG 1 · Glomerular disease (nephrotic)",
+    "q": "A 4-year-old boy develops periorbital oedema two weeks after a respiratory infection. Urine shows heavy, highly selective proteinuria (albumin). Renal biopsy is normal on light microscopy and immunofluorescence is negative. What will electron microscopy most likely show?",
+    "o": [
+     "Subepithelial electron-dense humps",
+     "Electron-dense deposits along the epithelial side of the GBM",
+     "Diffuse effacement of podocyte foot processes",
+     "Duplication of the GBM giving a tram-track appearance",
+     "Irregular GBM thickening and thinning with a basket-weave pattern"
+    ],
+    "c": 2,
+    "why": "Minimal change disease: the commonest cause of nephrotic syndrome in children (2–6 years), often after a respiratory infection, with selective proteinuria and a dramatic steroid response. The only lesion is foot-process effacement on EM. Humps = post-streptococcal GN; epithelial-side deposits = membranous; tram-track = MPGN; basket-weave = Alport."
+   },
+   {
+    "s": "path",
+    "ref": "Pathology LG 5 · Gestational trophoblastic disease",
+    "q": "A 19-year-old at 10 weeks' gestation has vaginal bleeding. Her uterus is larger than dates, there is no fetal heart sound and serum β-hCG is markedly raised. Curettage yields bulky grape-like vesicles with circumferential trophoblast proliferation. What is the most likely karyotype?",
+    "o": [
+     "69,XXY (triploid)",
+     "46,XX with one maternal and one paternal set",
+     "92,XXXY (tetraploid)",
+     "45,X",
+     "46,XX with all chromosomes of paternal origin"
+    ],
+    "c": 4,
+    "why": "Complete mole: an empty egg with no maternal chromosomes is fertilised by one sperm that duplicates (46,XX, 90%) or by two sperm. Partial moles are triploid (e.g. 69,XXY) or occasionally tetraploid, with a normal-size uterus, fetal parts and only slightly raised β-hCG."
+   },
+   {
+    "s": "path",
+    "ref": "Pathology SGL 7 · Thyroid tumours",
+    "q": "Fine-needle aspiration of a thyroid nodule shows cells with finely dispersed, optically clear chromatin, intranuclear grooves and pseudo-inclusions. The resection specimen contains concentrically calcified psammoma bodies. What is the diagnosis?",
+    "o": [
+     "Papillary carcinoma",
+     "Follicular carcinoma",
+     "Medullary carcinoma",
+     "Anaplastic carcinoma",
+     "Follicular adenoma"
+    ],
+    "c": 0,
+    "why": "Ground-glass (Orphan Annie eye) nuclei with grooves and pseudo-inclusions are enough to diagnose papillary carcinoma even without papillae; psammoma bodies are common. It is the commonest thyroid cancer (>85%) and has >95% 10-year survival."
+   },
+   {
+    "s": "physio",
+    "ref": "Physiology SGL 1 · Urine formation",
+    "q": "Glomerular capillary hydrostatic pressure is 60 mmHg, plasma colloid osmotic pressure in the glomerulus is 25 mmHg and hydrostatic pressure in Bowman's capsule is 15 mmHg. What is the net filtration pressure?",
+    "o": [
+     "50 mmHg",
+     "30 mmHg",
+     "10 mmHg",
+     "20 mmHg",
+     "100 mmHg"
+    ],
+    "c": 3,
+    "why": "NFP = pressure favouring filtration − pressures opposing it = 60 − (25 + 15) = 20 mmHg. Glomerular capillary pressure is the highest capillary pressure in the body and is the only force favouring filtration."
+   },
+   {
+    "s": "physio",
+    "ref": "Physiology LG 1 · Water & electrolyte balance",
+    "q": "After overnight water deprivation, a healthy man passes a small volume of concentrated urine. How does ADH mainly increase water reabsorption in the collecting duct?",
+    "o": [
+     "It activates ENaC channels to pump sodium out of the tubule",
+     "It inserts aquaporin-2 channels into the luminal membrane of principal cells",
+     "It stimulates the Na⁺–K⁺–2Cl⁻ cotransporter in the thick ascending limb",
+     "It increases Na⁺/K⁺-ATPase activity in the proximal tubule",
+     "It raises GFR by constricting the efferent arteriole"
+    ],
+    "c": 1,
+    "why": "ADH binds V₂ receptors on collecting-duct principal cells and inserts AQP2 water channels, so water leaves into the hyperosmotic medulla. ADH regulates water; it does not directly pump sodium (that is aldosterone acting on ENaC)."
+   },
+   {
+    "s": "physio",
+    "ref": "Physiology LG 3 · Menstrual cycle",
+    "q": "An endometrial biopsy on day 22 of a regular 28-day cycle shows elongated, coiled glands and a thick, highly vascular endometrium. Which hormone source is mainly responsible for this phase?",
+    "o": [
+     "Oestrogen alone from the developing graafian follicle",
+     "Progesterone (with oestrogen) from the corpus luteum",
+     "FSH from the anterior pituitary",
+     "The mid-cycle LH surge",
+     "hCG from the placenta"
+    ],
+    "c": 1,
+    "why": "Days 15–28 are the secretory phase, driven by progesterone and oestrogen from the corpus luteum, preparing the endometrium for implantation. The proliferative phase (days 6–14) is driven by oestrogen from the developing follicle; the LH surge triggers ovulation."
+   },
+   {
+    "s": "micro",
+    "ref": "Microbiology LG 2 · S. saprophyticus & Enterococcus",
+    "q": "A 22-year-old sexually active woman has dysuria, frequency and suprapubic pain without fever or flank pain. Urine culture grows Gram-positive cocci in clusters that are catalase positive, coagulase negative and novobiocin resistant. What is the most likely organism?",
+    "o": [
+     "Staphylococcus aureus",
+     "Enterococcus faecalis",
+     "Escherichia coli",
+     "Staphylococcus saprophyticus",
+     "Proteus mirabilis"
+    ],
+    "c": 3,
+    "why": "A coagulase-negative staphylococcus that is novobiocin resistant points to S. saprophyticus, often described as the second commonest cause of UTI after E. coli in young women. S. aureus is coagulase positive; enterococci are catalase negative and grow in pairs or chains; E. coli and Proteus are Gram-negative rods."
+   },
+   {
+    "s": "micro",
+    "ref": "Microbiology LG 1 · Blood flukes",
+    "q": "A 30-year-old man who swims in freshwater canals has terminal haematuria. Urine microscopy shows ellipsoidal eggs with a terminal spine. Where do the adult worms live?",
+    "o": [
+     "Vesical and pelvic venous plexuses",
+     "Inferior mesenteric vein",
+     "Superior mesenteric venules of the ileocaecal region",
+     "Renal tubules",
+     "Intrahepatic bile ducts"
+    ],
+    "c": 0,
+    "why": "Terminal spine = Schistosoma haematobium, whose adults live in the venous plexuses draining the bladder. Eggs in the bladder wall cause granulomas, fibrosis and sandy patches, and can lead to bladder carcinoma. S. mansoni (lateral spine) lives in the inferior mesenteric vein; S. japonicum (no spine) in superior mesenteric venules. Treatment is praziquantel."
+   },
+   {
+    "s": "pharm",
+    "ref": "Pharmacology LG 4 · Thyroid disorders",
+    "q": "A woman in the first trimester of pregnancy is diagnosed with Graves' disease and needs antithyroid treatment. Which drug is preferred?",
+    "o": [
+     "Methimazole",
+     "Radioactive iodine (¹³¹I)",
+     "Long-term potassium iodide",
+     "Levothyroxine",
+     "Propylthiouracil"
+    ],
+    "c": 4,
+    "why": "PTU is preferred in the first trimester: it is strongly protein-bound and crosses the placenta less, while methimazole carries a greater teratogenic risk then. Radioiodine is contraindicated in pregnancy; iodide is only for short-term use (pre-operative or thyroid storm)."
+   },
+   {
+    "s": "pharm",
+    "ref": "Pharmacology SGL 6 · Diabetes mellitus",
+    "q": "A 55-year-old woman with type 2 diabetes is started on dapagliflozin. Which adverse effect is most characteristic of this drug class?",
+    "o": [
+     "Lactic acidosis",
+     "Weight gain from fluid retention",
+     "Genital fungal infection",
+     "Disulfiram-like reaction with alcohol",
+     "Vitamin B12 deficiency"
+    ],
+    "c": 2,
+    "why": "SGLT2 inhibitors block glucose reabsorption in the PCT, so glycosuria raises the risk of genital fungal infection and UTI; osmotic diuresis can cause hypotension. Lactic acidosis and B12 deficiency belong to metformin, fluid retention to glitazones and sulfonylureas, and the disulfiram-like reaction to chlorpropamide."
+   },
+   {
+    "s": "anat",
+    "ref": "Anatomy LG 4 · Thyroid & parathyroid",
+    "q": "After a thyroidectomy, a patient has a hoarse voice. The surgeon ligated the inferior thyroid artery close to the base of the thyroid lobe. Which nerve was most likely injured?",
+    "o": [
+     "Recurrent laryngeal nerve",
+     "External laryngeal nerve",
+     "Internal laryngeal nerve",
+     "Hypoglossal nerve",
+     "Phrenic nerve"
+    ],
+    "c": 0,
+    "why": "The recurrent laryngeal nerve lies very close to the inferior thyroid artery near the base of the lobe, so that artery is ligated well away from the gland. The external laryngeal nerve runs with the superior thyroid artery, which is ligated close to the apex to protect it."
+   },
+   {
+    "s": "anat",
+    "ref": "Anatomy SGL 2 · Male reproductive system",
+    "q": "A 19-year-old has a soft scrotal swelling caused by dilated veins of the pampiniform plexus. It is on the left side, as is usual. Which anatomical fact is linked to the left side?",
+    "o": [
+     "The left testicular vein drains directly into the inferior vena cava",
+     "The left testicular artery arises from the left renal artery",
+     "The left testicular vein drains into the left renal vein",
+     "The left testis lies higher in the scrotum than the right",
+     "Only the left spermatic cord contains a pampiniform plexus"
+    ],
+    "c": 2,
+    "why": "A varicocele is a dilated pampiniform plexus and usually occurs on the left. The right testicular vein drains into the IVC, the left into the left renal vein. The testicular arteries arise from the abdominal aorta, and the left testis lies slightly lower than the right."
+   },
+   {
+    "s": "histo",
+    "ref": "Histology SGL 1 · Urinary system",
+    "q": "Which cells of the juxtaglomerular apparatus secrete renin?",
+    "o": [
+     "Macula densa cells of the distal convoluted tubule",
+     "Extraglomerular mesangial (lacis) cells",
+     "Podocytes of the visceral layer of Bowman's capsule",
+     "Intraglomerular mesangial cells",
+     "Juxtaglomerular cells — modified smooth muscle of the afferent arteriole"
+    ],
+    "c": 4,
+    "why": "JG cells are modified smooth-muscle cells in the afferent arteriole wall that secrete renin. The macula densa (tightly packed DCT cells) senses the tubular fluid and stimulates the JG cells; lacis cells relay signals between the two."
+   },
+   {
+    "s": "gen",
+    "ref": "Genetics LG 1 · Urinary tract disorders",
+    "q": "A newborn with a history of reduced amniotic fluid has enlarged echogenic kidneys with dilated collecting ducts. Later he develops congenital hepatic fibrosis with portal hypertension. Both parents are healthy. Which gene is most likely involved?",
+    "o": [
+     "PKD1",
+     "PKHD1",
+     "COL4A5",
+     "WT1",
+     "PAX2"
+    ],
+    "c": 1,
+    "why": "This is ARPKD: autosomal recessive, PKHD1, presenting prenatally or in infancy with enlarged echogenic kidneys and congenital hepatic fibrosis; 25% recurrence per pregnancy. PKD1/PKD2 cause the autosomal dominant adult form with variable-sized cysts and liver cysts; COL4A5 causes X-linked Alport syndrome."
+   },
+   {
+    "s": "bio",
+    "ref": "Biochemistry LG 1 · Hormones & mechanism of action",
+    "q": "Glucagon binds a G-protein-coupled receptor on the hepatocyte membrane. Which enzyme does the hormone–receptor complex activate?",
+    "o": [
+     "Phospholipase C",
+     "Receptor tyrosine kinase",
+     "Soluble guanylyl cyclase",
+     "Adenylate cyclase",
+     "Phosphodiesterase"
+    ],
+    "c": 3,
+    "why": "Epinephrine and glucagon act through a G protein that activates adenylate cyclase, converting ATP to cAMP, which activates protein kinases. Phosphodiesterase later inactivates cAMP. Phospholipase C (IP₃/DAG/Ca²⁺) is used by TRH and oxytocin."
+   }
+  ],
+  "saq": [
+   {
+    "s": "path",
+    "ref": "Pathology LG 1 · Glomerular disease (nephrotic)",
+    "q": "What is the most common cause of nephrotic syndrome in adults?",
+    "a": "Membranous glomerulopathy (membranous nephropathy)",
+    "why": "Mostly primary/idiopathic (85%); secondary causes include drugs, malignancy, SLE, hepatitis B/C. Unlike minimal change disease, the proteinuria is nonselective and it responds poorly to steroids.",
+    "ok": [
+     "membranous"
+    ],
+    "no": [
+     "proliferative",
+     "membrano\\s*prolif"
+    ]
+   },
+   {
+    "s": "path",
+    "ref": "Pathology LG 2 · Vulva, vagina & cervix",
+    "q": "Which high-risk HPV oncoprotein promotes degradation of p53 in cervical carcinoma?",
+    "a": "E6",
+    "why": "E6 promotes degradation of p53; E7 functionally inactivates RB. Persistent infection with HPV 16 and 18 underlies most cervical carcinomas.",
+    "ok": [
+     "\\be\\s*6\\b"
+    ],
+    "no": [
+     "\\be\\s*7\\b"
+    ]
+   },
+   {
+    "s": "physio",
+    "ref": "Physiology LG 2 · Erection & ejaculation",
+    "q": "Which enzyme breaks down cGMP in penile smooth muscle and so ends the relaxation that maintains erection?",
+    "a": "Phosphodiesterase type 5 (PDE5)",
+    "why": "Parasympathetic (S2–S4) nerves release NO → guanylyl cyclase → cGMP → smooth-muscle relaxation and blood trapping. PDE5 degrades cGMP; inhibiting PDE5 prolongs cGMP action, though sexual stimulation is still needed.",
+    "ok": [
+     "pde\\s*5",
+     "phosphodiesterase"
+    ],
+    "no": []
+   },
+   {
+    "s": "micro",
+    "ref": "Microbiology SGL 1 · E. coli, Klebsiella, Proteus",
+    "q": "Which Proteus enzyme makes the urine alkaline and leads to struvite (staghorn) stones?",
+    "a": "Urease",
+    "why": "Urease hydrolyses urea to ammonia and CO₂; the rise in pH precipitates struvite and carbonate apatite, causing stones and catheter encrustation. Nitrofurantoin is unsuitable for Proteus.",
+    "ok": [
+     "urease"
+    ],
+    "no": []
+   },
+   {
+    "s": "pharm",
+    "ref": "Pharmacology LG 4 · Thyroid disorders",
+    "q": "What is the most dangerous adverse effect of the thioamides (carbimazole, methimazole, propylthiouracil)?",
+    "a": "Agranulocytosis (bone marrow depression)",
+    "why": "It occurs in <1% and is usually reversible, so patients should report sore throat and fever early and WBC counts are repeated. PTU also carries a higher risk of hepatotoxicity.",
+    "ok": [
+     "agranulocyt",
+     "bone\\s*marrow",
+     "neutropeni"
+    ],
+    "no": []
+   },
+   {
+    "s": "anat",
+    "ref": "Anatomy SGL 3 · Female reproductive system",
+    "q": "Which part of the uterine tube is the most common site of ectopic pregnancy?",
+    "a": "The ampulla",
+    "why": "The ampulla is the longest and widest part (about two-thirds of the tube), the usual site of fertilisation, and the site of 70–80% of ectopic pregnancies. The isthmus is the part used for tubal ligation.",
+    "ok": [
+     "ampull"
+    ],
+    "no": []
+   },
+   {
+    "s": "histo",
+    "ref": "Histology SGL 2 · Male reproductive system",
+    "q": "Name the cells in the loose connective tissue between the seminiferous tubules that produce testosterone.",
+    "a": "Leydig cells (interstitial cells)",
+    "why": "They lie in the tunica vasculosa between the tubules. Inside the tubules are the spermatogenic cells and the supporting Sertoli cells.",
+    "ok": [
+     "leydig",
+     "interstitial"
+    ],
+    "no": [
+     "sertoli"
+    ]
+   },
+   {
+    "s": "gen",
+    "ref": "Genetics LG 2 · Reproductive & GU syndromes",
+    "q": "A 46,XY person has female external genitalia because the androgen receptor (AR gene) does not work. Name the condition.",
+    "a": "Complete androgen insensitivity syndrome (AIS)",
+    "why": "It is X-linked; tissues cannot respond to testosterone. Compare 5α-reductase deficiency (SRD5A2, autosomal recessive), where the problem is converting testosterone to DHT.",
+    "ok": [
+     "androgen\\s*insensitiv",
+     "\\bc?ais\\b",
+     "testicular\\s*femini"
+    ],
+    "no": []
+   }
+  ]
+ },
+ "B": {
+  "label": "Paper B",
+  "sba": [
+   {
+    "s": "path",
+    "ref": "Pathology LG 1 · Glomerular disease (nephritic)",
+    "q": "An 8-year-old has cola-coloured urine, periorbital oedema and hypertension two weeks after a sore throat. Anti-streptolysin O titre is raised. Which biopsy finding is expected?",
+    "o": [
+     "Linear IgG along the GBM on immunofluorescence",
+     "Dominant mesangial IgA deposits on immunofluorescence",
+     "Normal glomeruli on light microscopy with foot-process effacement only",
+     "Subepithelial electron-dense humps on electron microscopy",
+     "Laminated PAS-positive nodules in the mesangium"
+    ],
+    "c": 3,
+    "why": "Post-streptococcal GN follows group A β-haemolytic streptococcal pharyngitis or impetigo by 1–4 weeks; EM shows subepithelial humps and IF shows granular IgG, IgM and C3. Linear IgG = anti-GBM (Goodpasture); mesangial IgA = IgA nephropathy; nodules = diabetic (Kimmelstiel–Wilson)."
+   },
+   {
+    "s": "path",
+    "ref": "Pathology SGL 7 · Thyroid tumours",
+    "q": "A 45-year-old has a firm thyroid nodule. Serum calcitonin is raised and is later used to monitor him after surgery. What is the most likely tumour?",
+    "o": [
+     "Medullary carcinoma",
+     "Papillary carcinoma",
+     "Follicular carcinoma",
+     "Anaplastic carcinoma",
+     "Follicular adenoma"
+    ],
+    "c": 0,
+    "why": "Medullary carcinoma is a neuroendocrine tumour of the parafollicular C cells, which secrete calcitonin; RET mutations are involved. All other thyroid carcinomas arise from follicular epithelium."
+   },
+   {
+    "s": "path",
+    "ref": "Pathology SGL 2 · Renal tumours",
+    "q": "A 3-year-old has an abdominal mass. Histology of the renal tumour shows blastemal, epithelial and stromal elements. Which gene is implicated in this tumour?",
+    "o": [
+     "VHL on chromosome 3p",
+     "TSC1 / TSC2",
+     "WT1 on chromosome 11p13",
+     "TFE3 at Xp11.2",
+     "RET"
+    ],
+    "c": 2,
+    "why": "Wilms tumour (nephroblastoma) is a triphasic embryonal tumour, commonest at 3–4 years; WT1 at 11p13 (and WT2 at 11p15) are implicated. VHL and 3p loss relate to clear-cell RCC, TSC1/2 to angiomyolipoma, and TFE3 translocations to an RCC variant in young patients."
+   },
+   {
+    "s": "physio",
+    "ref": "Physiology SGL 2 · Renal acid–base balance",
+    "q": "About 4,300 mmol of bicarbonate is filtered each day. Which nephron segment reclaims most (about 80–90%) of it?",
+    "o": [
+     "Thick ascending limb",
+     "Late distal tubule and collecting duct",
+     "Thin descending limb",
+     "Bowman's capsule",
+     "Proximal tubule"
+    ],
+    "c": 4,
+    "why": "The proximal tubule reclaims ~80–90% of filtered HCO₃⁻ (via NHE3 and carbonic anhydrase, reabsorbed as CO₂), the thick ascending limb ~10–15%, and the distal nephron the remainder along with final H⁺ secretion."
+   },
+   {
+    "s": "physio",
+    "ref": "Physiology SGL 7 · Calcium homeostasis",
+    "q": "In a patient with excess parathyroid hormone, what happens to blood phosphate and why?",
+    "o": [
+     "It rises, because PTH increases phosphate reabsorption in the proximal tubule",
+     "It falls, because PTH inhibits phosphate reabsorption in the proximal tubule",
+     "It rises, because bone resorption releases more phosphate than the urine loses",
+     "It falls, because PTH inhibits osteoclast activity",
+     "It is unchanged, because PTH acts only on calcium"
+    ],
+    "c": 1,
+    "why": "PTH releases both calcium and phosphate from bone, but its phosphaturic action on the PCT loses more phosphate in the urine than is gained, so blood phosphate falls while calcium rises. PTH increases osteoclast number and activity."
+   },
+   {
+    "s": "physio",
+    "ref": "Physiology SGL 6 · Insulin & glucagon",
+    "q": "A tumour of the pancreatic islet δ (D) cells causes hyperglycaemia and features of diabetes. Which action of the hormone it secretes best explains this?",
+    "o": [
+     "It inhibits the secretion of both insulin and glucagon",
+     "It stimulates glucagon secretion from α-cells",
+     "It increases gastric emptying and glucose absorption",
+     "It stimulates growth hormone release",
+     "It promotes satiety and reduces food intake"
+    ],
+    "c": 0,
+    "why": "D cells secrete somatostatin, which acts within the islets to inhibit both β- and α-cell secretion; less insulin gives hyperglycaemia. Somatostatin also slows GI motility and inhibits GH and TSH. Satiety is an action of pancreatic polypeptide."
+   },
+   {
+    "s": "micro",
+    "ref": "Microbiology LG 4 · Trichomoniasis",
+    "q": "A 24-year-old woman has a grey-yellow, foul-smelling vaginal discharge with itching and dysuria. A wet mount shows motile, pear-shaped flagellates with an undulating membrane. Which statement about this organism is correct?",
+    "o": [
+     "It is transmitted by ingesting cysts in contaminated food",
+     "Dogs are its main reservoir host",
+     "It is treated with praziquantel",
+     "It has a single anterior flagellum",
+     "It exists only as a trophozoite, with no cyst stage"
+    ],
+    "c": 4,
+    "why": "Trichomonas vaginalis has only a trophozoite stage, divides by binary fission and spreads directly, mainly sexually; humans are the only reservoir. It has 4 anterior flagella plus one forming the undulating membrane. Treat both partners with metronidazole or tinidazole."
+   },
+   {
+    "s": "micro",
+    "ref": "Microbiology SGL 3 · HIV/AIDS",
+    "q": "HIV enters a T-helper cell after binding the CD4 receptor and a co-receptor (CCR5 or CXCR4). Which viral envelope glycoprotein binds CD4?",
+    "o": [
+     "gp41",
+     "p24",
+     "gp120",
+     "p17",
+     "Reverse transcriptase"
+    ],
+    "c": 2,
+    "why": "gp120 binds CD4 with high affinity and gp41 then causes fusion with the cell membrane. p24 is the capsid protein (an early marker), p17 the matrix protein, and reverse transcriptase copies the RNA genome into DNA."
+   },
+   {
+    "s": "pharm",
+    "ref": "Pharmacology LG 2 · Drugs acting on the uterus",
+    "q": "A woman with pregnancy-induced hypertension has a postpartum haemorrhage. Which uterotonic drug is preferred?",
+    "o": [
+     "Ergometrine",
+     "Oxytocin",
+     "Nifedipine",
+     "Atosiban",
+     "Ritodrine"
+    ],
+    "c": 1,
+    "why": "Oxytocin is used for postpartum haemorrhage especially in hypertensive women, in whom ergometrine is contraindicated. Nifedipine, atosiban (an oxytocin antagonist) and ritodrine are tocolytics: they relax the uterus."
+   },
+   {
+    "s": "pharm",
+    "ref": "Pharmacology SGL 6 · Diabetes mellitus",
+    "q": "How does glibenclamide lower blood glucose?",
+    "o": [
+     "It activates PPAR-γ to increase insulin sensitivity",
+     "It inhibits intestinal α-glucosidase",
+     "It inhibits DPP-4 and prolongs the action of GLP-1",
+     "It blocks ATP-sensitive K⁺ channels in β cells, causing depolarisation and insulin release",
+     "It inhibits SGLT2 in the proximal tubule"
+    ],
+    "c": 3,
+    "why": "Sulfonylureas (and glinides) close K-ATP channels → depolarisation → Ca²⁺ influx → insulin secretion; hypoglycaemia is the key adverse effect. PPAR-γ = glitazones, α-glucosidase = acarbose, DPP-4 = gliptins, SGLT2 = gliflozins."
+   },
+   {
+    "s": "anat",
+    "ref": "Anatomy SGL 3 · Female reproductive system",
+    "q": "During a hysterectomy, the uterine artery is ligated about 2 cm lateral to the cervix. Which structure is most at risk of being tied with it?",
+    "o": [
+     "The obturator nerve",
+     "The round ligament",
+     "The internal iliac vein",
+     "The ureter",
+     "The pudendal nerve"
+    ],
+    "c": 3,
+    "why": "The uterine artery crosses above the ureter about 2 cm lateral to the cervix (\"water under the bridge\"), so the ureter can be ligated or injured during uterine artery ligation."
+   },
+   {
+    "s": "anat",
+    "ref": "Anatomy LG 2 · Bony pelvis in labour",
+    "q": "Which bony landmark, palpated vaginally, is used to give a pudendal nerve block and to judge the station of the fetal head?",
+    "o": [
+     "Ischial tuberosity",
+     "Ischial spine",
+     "Sacral promontory",
+     "Tip of the coccyx",
+     "Pubic tubercle"
+    ],
+    "c": 1,
+    "why": "The ischial spines are palpable vaginally and are used for pudendal nerve block, fetal head station and assessing mid-cavity adequacy. Prominent spines suggest an android or anthropoid pelvis."
+   },
+   {
+    "s": "histo",
+    "ref": "Histology SGL 1 · Urinary system",
+    "q": "A section of renal cortex shows tubules lined by cuboidal-to-columnar cells with eosinophilic granular cytoplasm, a brush border, basal nuclei and many mitochondria. Which segment is this?",
+    "o": [
+     "Proximal convoluted tubule",
+     "Distal convoluted tubule",
+     "Collecting tubule",
+     "Thin limb of the loop of Henle",
+     "Parietal layer of Bowman's capsule"
+    ],
+    "c": 0,
+    "why": "The PCT has a brush border (microvilli), eosinophilic granular cytoplasm and lateral interdigitations, and reabsorbs most filtered material. The DCT has pale cytoplasm, apical nuclei and no brush border; thin limbs and the parietal capsule are squamous."
+   },
+   {
+    "s": "gen",
+    "ref": "Genetics LG 2 · Reproductive & GU syndromes",
+    "q": "A newborn 46,XX girl has virilised external genitalia. Her condition is autosomal recessive: cortisol synthesis is blocked and precursors are shunted into androgens. Which enzyme is most commonly deficient?",
+    "o": [
+     "5α-reductase (SRD5A2)",
+     "Thyroid peroxidase (TPO)",
+     "Thymidine phosphorylase (TYMP)",
+     "Iodotyrosine deiodinase (IYD)",
+     "21-hydroxylase (CYP21A2)"
+    ],
+    "c": 4,
+    "why": "Congenital adrenal hyperplasia is most commonly 21-hydroxylase deficiency (CYP21A2). 5α-reductase deficiency affects conversion of testosterone to DHT in XY individuals; TPO and IYD defects cause congenital hypothyroidism."
+   },
+   {
+    "s": "bio",
+    "ref": "Biochemistry LG 1 · Hormones & mechanism of action",
+    "q": "Oxytocin binds a G-protein-coupled receptor on myometrial cells. Which signalling pathway follows?",
+    "o": [
+     "Adenylate cyclase → cAMP → protein kinase A",
+     "Binding to a cytosolic receptor that acts on DNA",
+     "Phospholipase C → IP₃ and DAG → release of intracellular Ca²⁺",
+     "Binding to a nuclear receptor that acts on DNA",
+     "Receptor tyrosine kinase autophosphorylation"
+    ],
+    "c": 2,
+    "why": "TRH and oxytocin activate phospholipase C, which splits PIP₂ into IP₃ (releases Ca²⁺ from the ER) and DAG (activates protein kinase C). cAMP is used by epinephrine and glucagon; steroids use cytosolic and thyroid hormones nuclear receptors."
+   }
+  ],
+  "saq": [
+   {
+    "s": "path",
+    "ref": "Pathology SGL 7 · Parathyroid pathology",
+    "q": "What is the most common cause of hypoparathyroidism?",
+    "a": "Inadvertent surgical removal of the parathyroids (during thyroidectomy or neck dissection)",
+    "why": "Other causes are congenital absence (DiGeorge syndrome, 22q11.2 deletion) and autoimmune polyglandular hypoparathyroidism.",
+    "ok": [
+     "surg",
+     "thyroidectom",
+     "ablat",
+     "remov",
+     "neck\\s*dissect"
+    ],
+    "no": [
+     "digeorge",
+     "autoimmun"
+    ]
+   },
+   {
+    "s": "path",
+    "ref": "Pathology SGL 4 · Ovarian pathology",
+    "q": "What is the name for bilateral ovarian metastases of signet-ring cell adenocarcinoma, usually from the stomach?",
+    "a": "Krukenberg tumour",
+    "why": "Bilaterality is the most helpful clue that an ovarian tumour is metastatic; about 10% of ovarian cancers are secondary.",
+    "ok": [
+     "kruken"
+    ],
+    "no": []
+   },
+   {
+    "s": "physio",
+    "ref": "Physiology LG 1 · Water & electrolyte balance",
+    "q": "Besides increasing sodium reabsorption, aldosterone increases the renal excretion of which ion?",
+    "a": "Potassium (K⁺)",
+    "why": "Aldosterone acts on the distal nephron, increasing ENaC and Na⁺/K⁺-ATPase activity: Na⁺ is reabsorbed and K⁺ secreted. A high plasma K⁺ itself stimulates aldosterone release.",
+    "ok": [
+     "potass",
+     "\\bk\\b"
+    ],
+    "no": [
+     "^sodium$",
+     "^na$"
+    ]
+   },
+   {
+    "s": "micro",
+    "ref": "Microbiology LG 2 · S. saprophyticus & Enterococcus",
+    "q": "In VanA/VanB vancomycin-resistant enterococci, the peptidoglycan terminal D-Ala-D-Ala is replaced by what?",
+    "a": "D-Ala-D-Lac (D-alanine–D-lactate)",
+    "why": "Vancomycin binds D-Ala-D-Ala, so the altered terminus removes its target. E. faecium carries a particularly high burden of multidrug resistance.",
+    "ok": [
+     "\\blac(tate)?\\b"
+    ],
+    "no": []
+   },
+   {
+    "s": "pharm",
+    "ref": "Pharmacology SGL 1 · Female sex hormones",
+    "q": "Long-term tamoxifen increases the risk of which cancer?",
+    "a": "Endometrial cancer",
+    "why": "Tamoxifen is anti-oestrogenic on breast tissue but oestrogenic on the endometrium; it also increases thrombotic complications. Raloxifene is anti-oestrogenic on both breast and uterus.",
+    "ok": [
+     "endometri",
+     "uter"
+    ],
+    "no": []
+   },
+   {
+    "s": "anat",
+    "ref": "Anatomy SGL 2 · Male reproductive system",
+    "q": "A hernia sac enters the inguinal canal through the deep inguinal ring because the processus vaginalis failed to regress. What type of hernia is this?",
+    "a": "Indirect inguinal hernia",
+    "why": "Indirect hernias are commoner and congenital. A direct hernia is acquired: it pushes through the posterior wall of the canal, medial to the inferior epigastric vessels.",
+    "ok": [
+     "indirect"
+    ],
+    "no": [
+     "\\bdirect\\b"
+    ]
+   },
+   {
+    "s": "histo",
+    "ref": "Histology SGL 1 · Urinary system",
+    "q": "Name the cells of the visceral layer of Bowman's capsule whose foot processes (pedicels) cover the glomerular capillaries.",
+    "a": "Podocytes",
+    "why": "The filtration slits between interdigitating pedicels are covered by diaphragms; with the fenestrated endothelium and the GBM they form the filtration barrier.",
+    "ok": [
+     "podocyt"
+    ],
+    "no": []
+   },
+   {
+    "s": "gen",
+    "ref": "Genetics LG 3 · Genetics in pregnancy",
+    "q": "Name the invasive diagnostic test, usually done at 10–13 weeks, that samples placental tissue.",
+    "a": "Chorionic villus sampling (CVS)",
+    "why": "Amniocentesis samples amniotic fluid from about 15 weeks. Screening tests such as NIPT (from 10 weeks) estimate risk but do not diagnose.",
+    "ok": [
+     "chorion",
+     "\\bcvs\\b"
+    ],
+    "no": []
+   }
+  ]
+ }
+};
+Object.values(PAPERS).forEach(p => p.saq.forEach(q => {
+  q.okR = q.ok.map(r => new RegExp(r)); q.noR = (q.no || []).map(r => new RegExp(r));
+}));
+
+const MINUTES = 60;
+const SBA_PTS = 4, SAQ_PTS = 5;          /* 15 × 4 = 60%,  8 × 5 = 40% */
+const KEYS = {A:"meducation-mock-gue-theory-A", B:"meducation-mock-gue-theory-B"};
+const CURKEY = "meducation-mock-gue-theory-paper";
+const otherPaper = id => id === "A" ? "B" : "A";
+const LETTERS = "ABCDE";
+
+/* ---------- state (one saved attempt per paper) ---------- */
+let P = "A", PP = PAPERS.A, NS = 15, NQ = 23, S = null;
+const blank = () => ({stage:"intro", name:"", sba:Array(NS).fill(null), saq:Array(NQ-NS).fill(""),
+  cur:0, startAt:0, endAt:0, doneAt:0, marks:null, celebrated:false});
+function loadRaw(id){ try { const r = localStorage.getItem(KEYS[id]); return r ? JSON.parse(r) : null; } catch(e){ return null; } }
+function loadPaper(id){
+  const st = blank(), v = loadRaw(id);
+  if (v && Array.isArray(v.sba) && v.sba.length === PAPERS[id].sba.length &&
+      Array.isArray(v.saq) && v.saq.length === PAPERS[id].saq.length) return Object.assign(st, v);
+  return st;
+}
+function usePaper(id){
+  P = PAPERS[id] ? id : "A"; PP = PAPERS[P]; NS = PP.sba.length; NQ = NS + PP.saq.length;
+  S = loadPaper(P);
+  try { localStorage.setItem(CURKEY, P); } catch(e){}
+}
+function save(){ try { localStorage.setItem(KEYS[P], JSON.stringify(S)); } catch(e){} }
+let startId = "A";
+try { const c = localStorage.getItem(CURKEY); if (c && PAPERS[c]) startId = c; } catch(e){}
+usePaper(startId);
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"")
+  .replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const words = s => (String(s).trim().match(/\S+/g) || []).length;
+const fmtN = n => (Math.round(n*10)/10).toString();
+const fmtTime = ms => { const t = Math.max(0, Math.ceil(ms/1000)); const m = Math.floor(t/60), s = t%60;
+  return String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0"); };
+const isSBA = i => i < NS;
+const qLabel = i => isSBA(i) ? String(i+1) : "S" + (i-NS+1);
+const answered = i => isSBA(i) ? S.sba[i] !== null : !!S.saq[i-NS].trim();
+const answeredCount = () => { let n = 0; for (let i = 0; i < NQ; i++) if (answered(i)) n++; return n; };
+
+function markSAQ(q, text){
+  const t = norm(text); if (!t) return 0;
+  if (q.noR.some(r => r.test(t))) return 0;
+  return q.okR.some(r => r.test(t)) ? 1 : 0;
+}
+function scores(st, paper){
+  st = st || S; paper = paper || PP;
+  let sbaRight = 0, saqRaw = 0; const bySub = {};
+  const add = (s, got, max) => { bySub[s] = bySub[s] || {got:0, max:0}; bySub[s].got += got; bySub[s].max += max; };
+  paper.sba.forEach((q,i) => { const ok = st.sba[i] === q.c ? 1 : 0; sbaRight += ok; add(q.s, ok*SBA_PTS, SBA_PTS); });
+  paper.saq.forEach((q,i) => { const m = st.marks ? (st.marks[i] || 0) : 0; saqRaw += m; add(q.s, m*SAQ_PTS, SAQ_PTS); });
+  const sbaPts = sbaRight*SBA_PTS, saqPts = saqRaw*SAQ_PTS;
+  return {sbaRight, saqRaw, sbaPts, saqPts, total: Math.round(sbaPts + saqPts), bySub};
+}
+function savedResult(id){
+  const st = loadRaw(id); if (!st || st.stage !== "results" || !Array.isArray(st.marks)) return null;
+  return scores(Object.assign(blank(), st), PAPERS[id]).total;
+}
+
+/* ---------- theme toggle (same key as the site) ---------- */
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function isDark(){ const t = document.documentElement.getAttribute("data-theme");
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function paintThemeBtn(){ $("themebtn").innerHTML = isDark() ? SUN : MOON; }
+try { const t = localStorage.getItem("meducation-theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch(e){}
+$("themebtn").addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("meducation-theme", next); } catch(e){}
+  paintThemeBtn();
+});
+paintThemeBtn();
+if (/\/exam\/[^/]*$/.test(location.pathname)) { $("backlink").hidden = false; $("brandlink").setAttribute("href", "../"); }
+
+/* ---------- views ---------- */
+function foot(){
+  return `<footer class="foot"><span>GUE Module · Theory mock · ${PP.label} · MEDucation by Mattin Majid</span>
+    <span>Built from this year's GUE lectures. Study alongside the lecture, not instead of it.</span></footer>`;
+}
+
+function viewIntro(){
+  const rows = Object.keys(SUBJ).map(k => {
+    const a = PP.sba.filter(q => q.s === k).length, b = PP.saq.filter(q => q.s === k).length;
+    return `<tr class="${SUBJ[k].cls}"><td><span class="sw"></span>${SUBJ[k].name}</td>
+      <td class="num">${a}</td><td class="num">${b}</td></tr>`;
+  }).join("");
+  return `<div class="pagehead">
+      <p class="eyebrow">GUE Module · End-module mock · ${PP.label}</p>
+      <h1>Theory paper ${P}</h1>
+      <p class="lede">The same layout as Saturday's theory exam: one hour, single best answers first, then short answers.</p>
+    </div>
+    <div class="stack">
+      <div class="paperspec four" role="list">
+        <div role="listitem"><b>15</b><span>SBA · 60%</span></div>
+        <div role="listitem"><b>8</b><span>SAQ · 40%</span></div>
+        <div role="listitem"><b>60</b><span>Minutes</span></div>
+        <div role="listitem"><b>23</b><span>Questions</span></div>
+      </div>
+
+      <section>
+        <h2 class="seclabel">Rules</h2>
+        <ul class="rules">
+          <li><b>Part 1 · SBA:</b> 15 questions, pick the single best of five options. Each is worth <b>4 points</b>.</li>
+          <li><b>Part 2 · SAQ:</b> 8 short answers, a word to a sentence. Each is worth <b>5 points</b>.</li>
+          <li>The timer starts when you begin and does not pause. Refreshing keeps your answers and your time; the paper submits itself at 00:00.</li>
+          <li>Part 1 is marked automatically. In Part 2 you mark yourself against the model answers.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="seclabel">Blueprint</h2>
+        <div class="blueprint spec2"><table>
+          <thead><tr><th>Subject</th><th class="num">SBA</th><th class="num">SAQ</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>
+        <p class="note" style="margin-top:14px">Questions come from the GUE lectures on the site: renal, reproductive, breast and endocrine. The 20-minute practical slides are not part of this mock.</p>
+      </section>
+
+      <form id="startform" class="stack" style="gap:16px;padding-bottom:0" novalidate>
+        <div class="field">
+          <label for="name">Your name (shown on your result)</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" maxlength="40" value="${esc(S.name)}" placeholder="Optional">
+        </div>
+        <div class="btnrow"><button class="btn" type="submit">Begin the 60 minutes</button>
+          <button class="btn btn--plain" type="button" data-paper="${otherPaper(P)}">Sit ${PAPERS[otherPaper(P)].label} instead</button></div>
+      </form>
+      ${foot()}
+    </div>`;
+}
+
+function barHtml(){
+  const btn = i => {
+    const cls = [answered(i) ? "is-done" : "", (S.stage === "exam" && i === S.cur) ? "is-cur" : "", isSBA(i) ? "" : "is-saq"].join(" ");
+    return `<button type="button" class="${cls}" data-go="${i}" aria-label="${isSBA(i) ? "SBA question " + (i+1) : "Short answer " + (i-NS+1)}${answered(i) ? ", answered" : ""}">${qLabel(i)}</button>`;
+  };
+  let a = "", b = "";
+  for (let i = 0; i < NS; i++) a += btn(i);
+  for (let i = NS; i < NQ; i++) b += btn(i);
+  return `<div class="exambar"><div class="wrap">
+      <div class="exambar__top">
+        <span class="timer" id="timer" aria-live="off">--:--<small>left</small></span>
+        <span class="answered"><span class="muted">${PP.label} · </span><span id="answered">${answeredCount()} / ${NQ} answered</span></span>
+      </div>
+      <nav class="nav" aria-label="Questions">
+        <div class="navrow"><span class="navlab">SBA</span>${a}</div>
+        <div class="navrow"><span class="navlab">SAQ</span>${b}
+          <button type="button" class="is-review ${S.stage==="review" ? "is-cur" : ""}" data-go="review">Review</button></div>
+      </nav>
+    </div></div>`;
+}
+
+function viewExam(){
+  const i = S.cur, sba = isSBA(i), q = sba ? PP.sba[i] : PP.saq[i-NS], sub = SUBJ[q.s];
+  let body;
+  if (sba){
+    const opts = q.o.map((o,k) => `<li><button type="button" class="opt" role="radio" aria-checked="${S.sba[i]===k}" data-opt="${k}">
+        <span class="lt">${LETTERS[k]}</span><span>${esc(o)}</span></button></li>`).join("");
+    body = `<p class="qtext" id="qtext">${q.q}</p>
+      <ul class="opts" role="radiogroup" aria-labelledby="qtext">${opts}</ul>
+      <p class="hint">Tap an option, or press A–E on a keyboard. Tap it again to clear.</p>`;
+  } else {
+    const t = S.saq[i-NS], w = words(t);
+    body = `<p class="qtext" id="qtext">${q.q}</p>
+      <div class="answerline">
+        <label for="ans">Answer</label>
+        <textarea id="ans" rows="3" maxlength="300" spellcheck="false" aria-describedby="qtext">${esc(t)}</textarea>
+        <div class="counter"><span>A word to one sentence</span><span id="wc" class="${w>30?"is-long":""}">${w} word${w===1?"":"s"}${w>30?" · keep it short":""}</span></div>
+      </div>`;
+  }
+  const pos = sba ? `Part 1 · Q${i+1} <span class="muted">of ${NS}</span>` : `Part 2 · S${i-NS+1} <span class="muted">of ${NQ-NS}</span>`;
+  return `<div class="stack" style="padding-top:22px">
+    <article class="qsheet ${sub.cls}">
+      <div class="qsheet__head">
+        <span class="qno">${pos}</span>
+        <span class="chip">${sub.name}</span>
+        <span class="pts">${sba ? SBA_PTS : SAQ_PTS} pts</span>
+      </div>
+      <div class="qsheet__body">${body}</div>
+    </article>
+    <div class="qfoot">
+      <button class="btn btn--plain" type="button" id="prev" ${i===0?"disabled":""}>← Previous</button>
+      ${i < NQ-1
+        ? `<button class="btn" type="button" id="next">${i === NS-1 ? "Part 2 →" : "Next →"}</button>`
+        : `<button class="btn" type="button" id="toreview">Review paper →</button>`}
+    </div>
+    ${foot()}
+  </div>`;
+}
+
+function viewReview(){
+  const miss = []; for (let i = 0; i < NQ; i++) if (!answered(i)) miss.push(qLabel(i));
+  const row = i => {
+    const sba = isSBA(i), q = sba ? PP.sba[i] : PP.saq[i-NS];
+    const plain = q.q.replace(/<[^>]+>/g,"");
+    let a;
+    if (sba) a = S.sba[i] === null ? `<p class="a is-empty">No answer</p>` : `<p class="a"><b>${LETTERS[S.sba[i]]}.</b> ${esc(q.o[S.sba[i]])}</p>`;
+    else a = S.saq[i-NS].trim() ? `<p class="a">${esc(S.saq[i-NS].trim())}</p>` : `<p class="a is-empty">No answer</p>`;
+    return `<li><span class="n">${sba ? "Q" : ""}${qLabel(i)}</span><div><p class="q">${esc(plain)}</p>${a}</div>
+      <button class="linkbtn" type="button" data-go="${i}">Edit</button></li>`;
+  };
+  let p1 = "", p2 = "";
+  for (let i = 0; i < NS; i++) p1 += row(i);
+  for (let i = NS; i < NQ; i++) p2 += row(i);
+  return `<div class="pagehead" style="padding-bottom:16px">
+      <p class="eyebrow">Before you hand it in</p>
+      <h1>Check your paper</h1>
+      <p class="lede">The clock is still running. Tap Edit to change an answer.</p>
+    </div>
+    <div class="stack">
+      ${miss.length ? `<div class="warnbox" role="status"><b>${miss.length} unanswered:</b> ${miss.join(", ")}. There is no negative marking, so a guess beats a blank.</div>` : ""}
+      <section><h2 class="seclabel">Part 1 · SBA</h2><ul class="rlist">${p1}</ul></section>
+      <section><h2 class="seclabel">Part 2 · SAQ</h2><ul class="rlist">${p2}</ul></section>
+      <div class="btnrow">
+        <button class="btn" type="button" id="submit">${miss.length ? "Submit anyway" : "Submit paper"}</button>
+        <button class="btn btn--plain" type="button" data-go="${S.cur}">Back to questions</button>
+      </div>
+      ${foot()}
+    </div>`;
+}
+
+function verdict(p){
+  if (p >= 80) return ["Ready for Saturday.", "Skim the explanations below for anything you got by luck."];
+  if (p >= 60) return ["Close.", "Go over the lectures behind the questions you missed, then sleep."];
+  if (p >= 40) return ["Halfway there.", "Read every explanation below and revisit those lectures' key slides."];
+  return ["Start with the explanations.", "Each one is a high-yield fact from the lectures. Learn them, then try the other paper."];
+}
+
+function viewResults(){
+  const sc = scores(), v = verdict(sc.total), otherDone = savedResult(otherPaper(P));
+  const used = S.doneAt && S.startAt ? Math.min(S.doneAt - S.startAt, MINUTES*60000) : 0;
+  const r = 46, C = 2*Math.PI*r;
+  const subj = Object.keys(SUBJ).map(k => {
+    const b = sc.bySub[k]; if (!b) return "";
+    return `<div class="subjrow ${SUBJ[k].cls}" data-sub="${k}">
+      <span>${SUBJ[k].name}</span><span class="bar"><i style="width:${b.max ? b.got/b.max*100 : 0}%"></i></span>
+      <span class="v">${fmtN(b.got)} / ${b.max}</span></div>`;
+  }).join("");
+
+  const sbaItems = PP.sba.map((q,i) => {
+    const sub = SUBJ[q.s], pick = S.sba[i], right = pick === q.c;
+    const opts = q.o.map((o,k) => {
+      const cls = k === q.c ? "is-key" : (k === pick ? "is-wrong" : "");
+      const tag = k === q.c ? (k === pick ? "Correct · your answer" : "Correct answer") : (k === pick ? "Your answer" : "");
+      return `<li class="opt ${cls}"><span class="lt">${LETTERS[k]}</span><span>${esc(o)}${tag ? `<span class="tag2">${tag}</span>` : ""}</span></li>`;
+    }).join("");
+    const mt = pick === null ? `<span class="marktag is-blank">Not answered · 0 / ${SBA_PTS}</span>`
+      : right ? `<span class="marktag is-hit">Correct · ${SBA_PTS} / ${SBA_PTS}</span>` : `<span class="marktag is-miss">Incorrect · 0 / ${SBA_PTS}</span>`;
+    return `<li class="mitem ${sub.cls}">
+      <div class="qsheet__head mitem__head"><span class="qno">Q${i+1}</span><span class="chip">${sub.name}</span><span class="earned">${mt}</span></div>
+      <div class="mitem__body">
+        <p class="qtext">${q.q}</p>
+        <ul class="opts">${opts}</ul>
+        <p class="why">${esc(q.why)} <span class="ref">${esc(q.ref)}</span></p>
+      </div></li>`;
+  }).join("");
+
+  const saqItems = PP.saq.map((q,j) => {
+    const sub = SUBJ[q.s], a = S.saq[j].trim(), m = S.marks[j], am = markSAQ(q, a);
+    const autoTxt = !a ? "Blank" : (am ? "Auto-check: matches the key" : "Auto-check: no match, check it yourself");
+    const autoCls = !a ? "" : (am ? "is-hit" : "is-miss");
+    return `<li class="mitem ${sub.cls}">
+      <div class="qsheet__head mitem__head"><span class="qno">S${j+1}</span><span class="chip">${sub.name}</span>
+        <span class="earned" id="e${j}">${fmtN(m*SAQ_PTS)} / ${SAQ_PTS} pts</span></div>
+      <div class="mitem__body">
+        <p class="qtext">${q.q}</p>
+        <div class="ansgrid">
+          <div class="ansbox ansbox--you"><span>Your answer</span>${a ? `<p>${esc(a)}</p>` : `<p class="is-empty">No answer</p>`}</div>
+          <div class="ansbox ansbox--key"><span>Model answer</span><p>${esc(q.a)}</p></div>
+        </div>
+        <p class="why">${esc(q.why)} <span class="ref">${esc(q.ref)}</span></p>
+        <div class="markrow">
+          <span class="auto ${autoCls}">${autoTxt}</span>
+          <span class="seg" role="group" aria-label="Mark for short answer ${j+1}">
+            <button type="button" class="v1" data-mark="${j}" data-v="1" aria-pressed="${m===1}">1</button>
+            <button type="button" class="vh" data-mark="${j}" data-v="0.5" aria-pressed="${m===0.5}">½</button>
+            <button type="button" class="v0" data-mark="${j}" data-v="0" aria-pressed="${m===0}">0</button>
+          </span>
+        </div>
+      </div></li>`;
+  }).join("");
+
+  return `<div class="pagehead" style="padding-bottom:18px">
+      <p class="eyebrow">GUE theory mock · ${PP.label} · result${S.name ? " · " + esc(S.name) : ""}</p>
+      <h1>Your paper, marked</h1>
+      <p class="lede">Part 1 is marked for you. In Part 2, auto-check suggests a mark; change any mark and the score updates.</p>
+    </div>
+    <div class="stack">
+      <section class="scorecard" aria-label="Score">
+        <div class="scorecard__main">
+          <div class="dial" aria-hidden="true">
+            <svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/>
+              <circle id="dialarc" cx="54" cy="54" r="${r}" fill="none" stroke="var(--brand)" stroke-width="9" stroke-linecap="round"
+                stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sc.total/100)}" style="transition:stroke-dashoffset .4s ease"/></svg>
+            <div class="pct"><b id="pct">${sc.total}%</b><span>of 100</span></div>
+          </div>
+          <div class="verdict" aria-live="polite"><h2 id="vh">${v[0]}</h2><p id="vp">${v[1]}</p></div>
+        </div>
+        <div class="partbar">
+          <div><span>Part 1 · SBA</span><b>${sc.sbaPts} / 60</b><small>${sc.sbaRight} of ${NS} correct</small></div>
+          <div><span>Part 2 · SAQ</span><b id="saqpts">${fmtN(sc.saqPts)} / 40</b><small id="saqraw">${fmtN(sc.saqRaw)} of ${NQ-NS} marks</small></div>
+        </div>
+        <div class="scorecard__stats" style="grid-template-columns:1fr">
+          <div><b>${used ? fmtTime(used) : "--:--"}</b><span>Time used of 60:00</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="seclabel">By subject · points</h2>
+        <div class="subjrows" id="subjrows">${subj}</div>
+      </section>
+
+      <section>
+        <h2 class="seclabel">Part 1 · SBA answers</h2>
+        <ol class="marklist">${sbaItems}</ol>
+      </section>
+
+      <section>
+        <h2 class="seclabel">Part 2 · Mark your short answers</h2>
+        <ol class="marklist">${saqItems}</ol>
+      </section>
+
+      <section class="nextbox">
+        <h2 class="seclabel">What next</h2>
+        <div class="btnrow">
+          <button class="btn" type="button" data-paper="${otherPaper(P)}">${otherDone === null ? "Take another mock" : "Open " + PAPERS[otherPaper(P)].label}</button>
+          <span id="retakebox"><button class="btn btn--quiet" type="button" id="retake">Retake this paper</button></span>
+        </div>
+        <p class="nextnote">${otherDone === null
+          ? PAPERS[otherPaper(P)].label + ": 23 different questions, same layout, same 60 minutes."
+          : "You've already sat " + PAPERS[otherPaper(P)].label + " (" + otherDone + "%). Opening it shows that result, and you can retake it from there."}</p>
+      </section>
+      ${foot()}
+    </div>`;
+}
+
+/* ---------- render & wiring ---------- */
+let tick = null;
+function render(scrollTop){
+  $("bar").innerHTML = (S.stage === "exam" || S.stage === "review") ? barHtml() : "";
+  $("app").innerHTML = S.stage === "intro" ? viewIntro() : S.stage === "exam" ? viewExam()
+    : S.stage === "review" ? viewReview() : viewResults();
+  wire();
+  if (scrollTop !== false) window.scrollTo(0,0);
+  startTick();
+  if (S.stage === "results" && !S.celebrated){ S.celebrated = true; save(); if (scores().total >= 80) confetti(); }
+}
+function go(target){
+  if (target === "review") S.stage = "review";
+  else { S.stage = "exam"; S.cur = Math.max(0, Math.min(NQ-1, +target)); }
+  save(); render();
+  if (S.stage === "exam" && !isSBA(S.cur)){ const t = $("ans"); if (t && matchMedia("(pointer:fine)").matches) t.focus(); }
+}
+function submit(){
+  S.stage = "results"; S.doneAt = Date.now();
+  S.marks = PP.saq.map((q,j) => markSAQ(q, S.saq[j]));
+  save(); render();
+}
+function switchTo(id){
+  const nm = S.name; usePaper(id);
+  if (!S.name && nm){ S.name = nm; save(); }
+  if ((S.stage === "exam" || S.stage === "review") && S.endAt && Date.now() >= S.endAt) submit(); else render();
+}
+function refreshCount(){
+  const el = $("answered"); if (el) el.textContent = `${answeredCount()} / ${NQ} answered`;
+  const nb = document.querySelector(`.nav [data-go="${S.cur}"]`); if (nb) nb.classList.toggle("is-done", answered(S.cur));
+}
+function pickOpt(k){
+  const i = S.cur; if (!isSBA(i)) return;
+  S.sba[i] = S.sba[i] === k ? null : k; save();
+  document.querySelectorAll("[data-opt]").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.opt === S.sba[i])));
+  refreshCount();
+}
+
+function wire(){
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+  document.querySelectorAll("[data-paper]").forEach(b => b.addEventListener("click", () => {
+    const f = $("name"); if (f && f.value.trim()){ S.name = f.value.trim().slice(0,40); save(); }
+    switchTo(b.dataset.paper);
+  }));
+  const f = $("startform");
+  if (f) f.addEventListener("submit", e => {
+    e.preventDefault();
+    S.name = $("name").value.trim().slice(0,40);
+    S.stage = "exam"; S.cur = 0; S.startAt = Date.now(); S.endAt = S.startAt + MINUTES*60000;
+    save(); render();
+  });
+  document.querySelectorAll("[data-opt]").forEach(b => b.addEventListener("click", () => pickOpt(+b.dataset.opt)));
+  const ans = $("ans");
+  if (ans){
+    ans.addEventListener("input", () => {
+      S.saq[S.cur-NS] = ans.value; save();
+      const w = words(ans.value), wc = $("wc");
+      wc.textContent = `${w} word${w===1?"":"s"}${w>30?" · keep it short":""}`; wc.className = w > 30 ? "is-long" : "";
+      refreshCount();
+    });
+    ans.addEventListener("keydown", e => {
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); go(S.cur < NQ-1 ? S.cur+1 : "review"); }
+    });
+  }
+  const p = $("prev"); if (p) p.addEventListener("click", () => go(S.cur-1));
+  const n = $("next"); if (n) n.addEventListener("click", () => go(S.cur+1));
+  const tr = $("toreview"); if (tr) tr.addEventListener("click", () => go("review"));
+  const sb = $("submit"); if (sb) sb.addEventListener("click", submit);
+  document.querySelectorAll("[data-mark]").forEach(b => b.addEventListener("click", () => {
+    const j = +b.dataset.mark, v = +b.dataset.v;
+    S.marks[j] = v; save();
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.v === v)));
+    $("e"+j).textContent = `${fmtN(v*SAQ_PTS)} / ${SAQ_PTS} pts`;
+    refreshScore();
+  }));
+  const rt = $("retake");
+  if (rt) rt.addEventListener("click", () => {
+    $("retakebox").innerHTML = `<div class="confirm" role="alertdialog" aria-label="Confirm retake">
+      <p>This clears your answers and marks for ${PP.label} so you can sit it again.</p>
+      <div class="btnrow"><button class="btn btn--danger" type="button" id="doretake">Clear and retake</button>
+      <button class="btn btn--plain" type="button" id="cancelretake">Keep my result</button></div></div>`;
+    $("doretake").addEventListener("click", () => { const nm = S.name; S = blank(); S.name = nm; save(); render(); });
+    $("cancelretake").addEventListener("click", () => render(false));
+  });
+}
+document.addEventListener("keydown", e => {
+  if (S.stage !== "exam" || !isSBA(S.cur) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA") return;
+  const k = "abcde".indexOf(e.key.toLowerCase());
+  if (k >= 0) { e.preventDefault(); pickOpt(k); }
+  else if (e.key === "ArrowRight" && S.cur < NQ-1) go(S.cur+1);
+  else if (e.key === "ArrowLeft" && S.cur > 0) go(S.cur-1);
+});
+
+function refreshScore(){
+  const sc = scores(), v = verdict(sc.total), C = 2*Math.PI*46;
+  $("pct").textContent = sc.total + "%";
+  $("dialarc").setAttribute("stroke-dashoffset", C*(1-sc.total/100));
+  $("saqpts").textContent = `${fmtN(sc.saqPts)} / 40`;
+  $("saqraw").textContent = `${fmtN(sc.saqRaw)} of ${NQ-NS} marks`;
+  $("vh").textContent = v[0]; $("vp").textContent = v[1];
+  Object.keys(sc.bySub).forEach(k => {
+    const row = document.querySelector(`.subjrow[data-sub="${k}"]`); if (!row) return;
+    const b = sc.bySub[k];
+    row.querySelector("i").style.width = (b.max ? b.got/b.max*100 : 0) + "%";
+    row.querySelector(".v").textContent = `${fmtN(b.got)} / ${b.max}`;
+  });
+}
+
+function startTick(){
+  clearInterval(tick); tick = null;
+  if (S.stage !== "exam" && S.stage !== "review") return;
+  const paint = () => {
+    const left = S.endAt - Date.now(), el = $("timer");
+    if (left <= 0){ clearInterval(tick); tick = null; submit(); return; }
+    if (el){
+      el.firstChild.nodeValue = fmtTime(left);
+      el.classList.toggle("is-low", left <= 10*60000 && left > 60000);
+      el.classList.toggle("is-crit", left <= 60000);
+    }
+  };
+  paint(); tick = setInterval(paint, 500);
+}
+
+/* ---------- confetti (80%+) ---------- */
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("fx"), ctx = cv.getContext("2d"); if (!ctx) return;
+  cv.hidden = false;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = cv.width = innerWidth*dpr, H = cv.height = innerHeight*dpr;
+  const cols = ["#B3322B","#1B7A4B","#1F5FA8","#6B3FA0","#C2610A","#0F6E72","#A32552"];
+  const ps = Array.from({length:140}, () => ({x:W*(.2+Math.random()*.6), y:H*.35, vx:(Math.random()-.5)*14*dpr,
+    vy:(-6-Math.random()*10)*dpr, r:(3+Math.random()*4)*dpr, c:cols[Math.random()*cols.length|0], a:Math.random()*6, s:(Math.random()-.5)*.3}));
+  const t0 = performance.now();
+  (function frame(t){
+    const e = t - t0; ctx.clearRect(0,0,W,H);
+    ps.forEach(p => { p.vy += .35*dpr; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.s;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.globalAlpha = Math.max(0, 1 - e/2600);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.r, -p.r/2, p.r*2, p.r); ctx.restore(); });
+    if (e < 2600) requestAnimationFrame(frame); else { ctx.clearRect(0,0,W,H); cv.hidden = true; }
+  })(t0);
+}
+
+if ((S.stage === "exam" || S.stage === "review") && S.endAt && Date.now() >= S.endAt) submit(); else render();
+
+/* test hook (no effect on students) */
+window.__mockSelfTest = () => Object.keys(PAPERS).flatMap(id => PAPERS[id].saq.map((q,j) => ({paper:id, j:j+1, key:q.a, mark:markSAQ(q, q.a)})));
+})();
+</script>
+</body>
+</html>

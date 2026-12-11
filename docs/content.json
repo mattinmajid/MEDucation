@@ -1496,6 +1496,16 @@
     "mcq_note": "20 questions"
   }
 ]
+      },
+      "exam": {
+        "id": "gue",
+        "title": "GUE Module theory mock",
+        "theme": "micro",
+        "questions": 23,
+        "minutes": 60,
+        "state": "open",
+        "note": "15 SBA + 8 SAQ · Papers A & B",
+        "url": "exam/gue-theory.html"
       }
     },
     {
